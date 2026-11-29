@@ -745,6 +745,12 @@ reference when letter/digit confusion remains; do not guess from OCR shape.
 
 ## Word-shape confusions
 
+Use repeated headings and domain vocabulary as spelling controls. Search the
+final reading stream for near matches to frequent section labels, technical
+terms and names. Compare suspect headings to other instances with the same
+printed style, since OCR can produce the same misspelling each time. Confirm
+the source spelling and heading role before correcting either.
+
 Include one- and two-letter tokens in independent-OCR disagreement review;
 a spelling dictionary or a minimum three-letter cutoff can miss `ic`/`Ic`
 for `it`/`It`, or damaged fragments of `I’ll`. Check the complete clause and
