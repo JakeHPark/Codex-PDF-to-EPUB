@@ -746,6 +746,12 @@ order by panel and verify that each caption continues at its own horizontal
 indent. For split images, check that each panel reference lands on the correct
 crop and that the shared figure number appears once.
 
+Check the following source page for a repeated figure number or a continuation
+of the panel letters. Keep those panels in the same figure sequence, link
+individual references to their panels, and suppress print continuation labels
+after recording their ownership. Search the final reading stream for detached
+or repeated captions, including wrapped caption tails without a panel letter.
+
 The full rectangle of an instructional panel includes its heading, introductory
 text, every list column, diagram, and caption. A rectangle starting at the
 picture or lower half of the box silently leaves its upper text in the main

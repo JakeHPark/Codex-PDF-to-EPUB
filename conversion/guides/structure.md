@@ -609,6 +609,10 @@ call and entry streams independently across page boundaries. A comma followed
 by digits in a quantity is not evidence of a raised note number: verify its
 baseline and the corresponding entry before turning it into a link.
 
+An OCR note number can touch the first word of the entry. Once the number is
+matched to the printed note and its call, restore the space and check both
+the entry's opening and the link in the packaged EPUB.
+
 A second paragraph of a footnote may be indented like a new entry yet have no
 new symbol. Verify the printed marker and corresponding body call before
 splitting it into another note. A quotation that opens that paragraph is prose,
