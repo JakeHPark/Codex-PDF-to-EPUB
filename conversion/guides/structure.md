@@ -579,6 +579,16 @@ all findings, while retaining separate source-region completeness checks.
 
 Detect note markers and note text while page structure is still available. Associate each note with its chapter and render it in a predictable location. Chapter-end notes are acceptable when page-local placement cannot be represented reliably.
 
+Reconcile marginal note labels separately from their in-text calls. A label can
+share a baseline with unrelated body text and appear there as a stray digit
+or as a fragment such as `2 A` when OCR absorbs the first word of the note.
+Keep it with the note when its position and neighboring text establish that
+ownership. Confirm the actual call against the scan even if it appears lower
+on the page, then link it as a superscript. Check standalone numbers, repeated
+digits and numbers stranded after sentence punctuation across the body.
+Preserve genuine list values, measurements, bibliographic numbers and score
+fingerings in their proper streams.
+
 Allow long, multi-paragraph notes to flow across reader pages. Keep the label
 with the opening paragraph rather than applying `break-inside: avoid` to the
 entire note. An oversized keep-together group can strand the Notes heading or

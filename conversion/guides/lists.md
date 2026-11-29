@@ -53,6 +53,12 @@ across page turns as well as the numbered starts. A four-digit year followed by
 a full stop is normally sentence text, not a list marker: constrain ordinal
 detection and source-check digit-initial paragraph splits.
 
+A list inside an indented answer or quotation may also start beyond the
+ordinary prose margin. Locate each marker relative to its own line of text.
+Flag repeated bullet glyphs embedded in a single EPUB paragraph and compare
+them with the printed layout before splitting, since a genuine run-in list may
+also use inline separators.
+
 Recalibrate those margins when a continuation moves to another column or page;
 requiring the same physical column can strand the rest of an item as one-line
 paragraphs. A line starting `7.` can also finish a preceding `Chapter`, and
