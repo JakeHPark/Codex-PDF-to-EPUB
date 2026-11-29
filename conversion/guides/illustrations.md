@@ -561,10 +561,13 @@ multi-panel artwork that has a single source figure number together.
 A reflowable caption must not duplicate a figure number already baked into its
 image. Crop the artwork itself and exclude the external printed label, using
 the white gutter between art and label. Preserve letters, scales, diagrams and
-other labels that are actually inside the artwork. Validate crop bottoms against
-the complete printed-label bounding boxes and check every crop visually. Facing
-pages can contain both continuous artwork and separate neighboring figures:
-join only the continuous object, preserving the neighbors as their own figures.
+other labels that are actually inside the artwork. Compare all four crop edges
+against the rendered page and the positioned label boxes. Even a sliver of an
+exterior label can leave cropped letters, and OCR boxes can miss the outermost
+ink. If captions fall between panels, recover the text in panel order and check
+the packaged panels for clipped or duplicated captions. Facing pages can
+contain both continuous artwork and separate neighboring figures. Join only the
+continuous object, preserving the neighbors as their own figures.
 Retain native pixels and update any image archive from the same final assets.
 
 Normalize figure references to one space between abbreviation and number, such
