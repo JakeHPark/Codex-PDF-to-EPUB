@@ -219,6 +219,13 @@ paragraph, while a mixed panel's old prose bounds can become invalid after its
 art bounds change. Reconcile text ownership after every boundary repair and
 review the actual packaged crops, including mixed text-and-diagram panels.
 
+Treat annotations tied to staff positions, arrows or leaders as part of the
+score even when the text lies above or below the staff. Compare crop edges
+with the full printed label lines on both sides. Exclude those same regions
+from prose extraction so aligned labels cannot interleave as a paragraph.
+For a score that carries essential instructions, include readable alternative
+text describing those instructions and their association with the notation.
+
 Write editorial additions for a stranger reading the finished ebook without the
 conversion conversation. Captions and replacement notes must stand on their own;
 avoid workflow-relative wording such as “reader-supplied” or references to

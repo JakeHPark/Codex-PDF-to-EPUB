@@ -140,6 +140,12 @@ and word-only text comparisons cannot detect this missing separator.
 
 ## Semantic bullets and clean item text
 
+A printed bullet can OCR as a lowercase `e` or another small letter. Flag
+leading or detached candidates across the whole reading stream. Confirm the
+printed dot, marker width, and alignment with the adjacent item text before
+restoring a semantic bullet. For split text and marker regions, classify the
+marker before deciding whether it belongs to the main column or margin.
+
 Represent printed bullets as semantic `ul`/`li` markers and remove the literal
 bullet and its following source whitespace from the item text. Each item should
 begin with its first word, without an ASCII space or non-breaking space before
@@ -157,7 +163,9 @@ verify the complete monotonic sequence. A numbered item with a stray literal
 bullet after its number should have one marker; remove the duplicate glyph only
 within a confirmed numbered list, preserving its text and reviewed inline styles.
 
-Finish a list before placing unrelated illustrations. When a print spread puts
+When a figure illustrates a particular step, keep it inside that list item
+and retain following steps in the same list. Finish a list before placing
+unrelated illustrations. When a print spread puts
 an illustration for a later section above the continuation of the current list,
 move it beside that later section's heading or discussion. Keep diagrams for the
 current list together after its final item when that gives the clearest reading
