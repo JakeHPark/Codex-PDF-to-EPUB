@@ -8,6 +8,7 @@ can be satisfied by merely generating a report.
 ## Contents
 
 - [Recover source emphasis and digital font semantics](#recover-source-emphasis-and-digital-font-semantics)
+- [Verify the rendering of non-Latin scripts](#verify-the-rendering-of-non-latin-scripts)
 - [Recover bold from scans](#recover-bold-from-scans)
 - [Symbol-aware comparison and style recovery](#symbol-aware-comparison-and-style-recovery)
 - [Second pass for fragmented emphasis](#second-pass-for-fragmented-emphasis)
@@ -326,6 +327,17 @@ or question mark during OCR. Use the raised ink and character geometry to
 separate the marker from ordinary punctuation. A numeric OCR result outside the
 expected note range may reflect that merger; review the glyph rather than
 silently dropping its link or leaving symbols such as a degree sign in prose.
+
+## Verify the rendering of non-Latin scripts
+
+Correct Unicode can still render with mismatched letters, missing glyphs or
+synthetic italics. Keep the text selectable, mark the language of the affected
+span, and inspect it in a reader rendering next to ordinary prose. If reader
+fallback is unreliable, embed a licensed font with verified coverage, scoped to
+that language or script. Include real italic or bold faces where the source
+uses them and preserve the reader's choice of font for surrounding prose. Check
+the final package for font coverage and render each used style. A text export
+alone verifies characters but cannot establish their appearance.
 
 ## Recover bold from scans
 
