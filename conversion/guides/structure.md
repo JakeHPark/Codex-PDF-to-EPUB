@@ -487,7 +487,11 @@ Join and style the complete turn as one block. Preserve continuation case and
 meaningful inline emphasis or symbols. For scans, compare letter-spaced or
 broken words with independent OCR aligned to the same text line. Exclude the
 oversized marker from that line's OCR bounds so it cannot pull in the next
-line. Verify both a wrapped question and the separate reply in the reader.
+line. When a speaker label hangs outside the text margin, the next line can
+look more indented simply because it starts at the turn’s continuation margin.
+Check the first wrapped line and any hyphenated word at that boundary. Use
+a new speaker label or a distinct paragraph indent to start the next block.
+Verify both a wrapped question and the separate reply in the reader.
 
 When using a secondary transcription to supply missing text, classify extracted
 part/chapter headings before accepting insertions at section boundaries. They
