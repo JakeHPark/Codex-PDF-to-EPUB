@@ -740,6 +740,12 @@ An apparently intact caption is insufficient if its selection clipped body text.
 
 ## Panel and caption ownership
 
+For side-by-side panels, attach each caption to its panel before joining line
+wraps. A common baseline can cross several different captions. Check reading
+order by panel and verify that each caption continues at its own horizontal
+indent. For split images, check that each panel reference lands on the correct
+crop and that the shared figure number appears once.
+
 The full rectangle of an instructional panel includes its heading, introductory
 text, every list column, diagram, and caption. A rectangle starting at the
 picture or lower half of the box silently leaves its upper text in the main

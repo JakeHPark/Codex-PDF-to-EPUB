@@ -776,6 +776,9 @@ marks as openers or closers first; an opening quote legitimately touches its
 first word, and measurements or technical syntax need separate review. Also
 check split possessives such as `one’ s`: join only source-confirmed apostrophes,
 without collapsing genuine quotation boundaries or mathematical letter labels.
+Check question and exclamation marks followed immediately by a new word.
+When a quotation ends there, verify the closing glyph against its opener and
+put the separator after the closing quote.
 
 Audit the visible prose stream across inline markup, not each text node in
 isolation. An opening double quotation mark fused to a preceding word normally
