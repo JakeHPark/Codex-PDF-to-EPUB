@@ -480,6 +480,15 @@ Treat short displayed inscriptions and mottos as possible verse even when OCR
 does not classify their lines as an inset block; preserve their lineation and
 verify the complete opening/closing quotation pair, including ASCII closers.
 
+In a formatted Q&A, an oversized `Q` or `A` may appear only on the first
+physical line of a turn. Recover the rest of that turn from the shared
+typeface, text indent and line spacing, and check the gap before the reply.
+Join and style the complete turn as one block. Preserve continuation case and
+meaningful inline emphasis or symbols. For scans, compare letter-spaced or
+broken words with independent OCR aligned to the same text line. Exclude the
+oversized marker from that line's OCR bounds so it cannot pull in the next
+line. Verify both a wrapped question and the separate reply in the reader.
+
 When using a secondary transcription to supply missing text, classify extracted
 part/chapter headings before accepting insertions at section boundaries. They
 must not be appended to the preceding sentence when the EPUB already generates
