@@ -138,6 +138,13 @@ Use three levels of repair:
 
 Keep exact substitutions visible in a dictionary or correction file. Avoid broad dictionary-based “spell correction”; it can damage names, quotations, dialect, archaic spelling, and technical language.
 
+Compare independent OCR at the same source location and use word disagreements
+to build a review queue for the packaged text. A nearby valid spelling from
+another extraction is a lead even when the primary OCR has high confidence.
+Check which reading the scan supports before transferring it. Pay special
+attention to short headings, where a whole-line substitution can drop a word
+or replace a valid pronoun `I` with `|`, then propagate the error into navigation.
+
 Use OCR language data and spelling dictionaries appropriate to the actual text.
 Preserve grammatical hyphens as well as lexical compounds: French inversions
 such as `a-t-il` and `demande-t-elle` can be damaged inside one OCR token or at

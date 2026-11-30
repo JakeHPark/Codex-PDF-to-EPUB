@@ -157,6 +157,7 @@ Shared tests establish helper behavior, not the quality of a generated EPUB.
 | [section_boundaries.py](section_boundaries.py): `split_at_heading`, `section_fragments` | Page text + verified heading patterns/section map → section fragments. | Treat ranges as search bounds; split shared pages at headings. Missing expected headings fail instead of dropping unknown prefixes. | `test_conversion_quality.py` covers display stripping; shared-page splitting also needs each recipe's complete boundary assertions. |
 | Same module: `strip_opening_display_blocks` | Opening text + generated title → text without represented display blocks. | Removes consecutive title/subtitle blocks only while words are accounted for by the generated title; preserve actual opening prose. | `test_conversion_quality.py` |
 | [page_reconstruction.py](page_reconstruction.py): `starts_indented_paragraph` | Current line edge + continuation content edge → indent decision. | Measure from the block's text edge, not its number/bullet or preceding box. Caller classifies headings, lists and quotations first. | `test_page_reconstruction.py` |
+| [page_reconstruction.py](page_reconstruction.py): `caption_panel_owners` | Positioned caption starts and proposed image boxes → possible owner indices for each start. | Shared, missing, or multiple owners expose rows that need visual checking. Calibrate the gap and horizontal tolerances to the source. | `test_page_reconstruction.py` |
 | Same module: `drop_detached_boundary_debris` | Two page texts → cleaned preceding text + removed fragments. | Only tiny isolated uppercase tails before recognizable headings; not a general prose deletion rule. | `test_conversion_quality.py` |
 | [digital_pdf.py](digital_pdf.py): `GlyphSemantics`, `recover_ligature`, `position_key` | Positioned font/glyph evidence → glyph semantics and text alignment keys. | Inspect supported CFF glyph names for small capitals/superscripts. Not all fonts expose them; absence is not proof of roman text. Does not OCR/rewrite prose. | Source-specific font and complete-stream checks; no dedicated shared test file. |
 | Same module: `continues_wrapped_caption` | Adjacent positioned lines → caption continuation candidate. | Detect font-changing wrapped captions. Crop starts below the complete caption and stops before the next real subsection; review visually. | Source-specific crop and caption checks; no dedicated shared test file. |
@@ -314,7 +315,10 @@ stream, so a changed occurrence invalidates its earlier review. The standalone
 `package_audit.py` CLI requires `--report`, accepts `--phrases` and `--reviewed`
 JSON files, and exits nonzero for unresolved findings. `--inventory` only
 collects candidates; it is not a release pass. This does not replace container,
-source-coverage or reader validation. Tests: `test_package_audit.py`.
+source-coverage or reader validation. The fragment audit flags a vertical
+stroke in a likely first-person pronoun position and a detached abbreviation
+or abbreviated number in its own paragraph. Read the nearby prose, captions
+and credits before classifying a finding. Tests: `test_package_audit.py`.
 
 Some punctuation candidates use English lexical assumptions. In French, for
 example, a sequence before `s’en` can trigger the missing-possessive detector

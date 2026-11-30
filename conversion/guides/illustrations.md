@@ -752,6 +752,14 @@ individual references to their panels, and suppress print continuation labels
 after recording their ownership. Search the final reading stream for detached
 or repeated captions, including wrapped caption tails without a panel letter.
 
+Inventory panel rows from the scan independently of the proposed assets. For
+individually captioned photos, compare the number, positions, and letters of
+the printed panels with the final crops. If adjacent captions share a crop,
+or none covers a printed panel, inspect the whole row and its neighbors.
+Check the complete rectangular photo against the scan, including the inner
+gutters. One crop may span neighboring photos, a separate score or a caption,
+even when the crop is sharp and the visible figure number is correct.
+
 The full rectangle of an instructional panel includes its heading, introductory
 text, every list column, diagram, and caption. A rectangle starting at the
 picture or lower half of the box silently leaves its upper text in the main

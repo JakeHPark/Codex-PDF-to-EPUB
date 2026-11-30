@@ -86,6 +86,15 @@ class PackageAuditTests(unittest.TestCase):
             self.package(d,'<p>Use 3.14.</p>')
             self.assertFalse(any(r['kind']=='period_spacing' for r in audit_epub(path)['records']))
 
+    def test_vertical_stroke_and_detached_credit(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = self.package(d, '<h2>How can <span>|</span> practise?</h2><p>b.</p><p>b. 88</p>')
+            findings = [r for r in audit_epub(path)['records'] if r['kind'] == 'fragment']
+            self.assertEqual(len(findings), 3)
+            self.package(d, '<h2>How can I practise?</h2><p>Sonata, b. 88</p>'
+                            '<p>A | B</p><p>3 | 5</p><ol><li>b.</li></ol>')
+            self.assertFalse(any(r['kind'] == 'fragment' for r in audit_epub(path)['records']))
+
     def test_review_applies_only_to_exact_text_and_style(self):
         with tempfile.TemporaryDirectory() as d:
             path=self.package(d,'<p>It is <em>really</em> so.</p>')

@@ -1,6 +1,20 @@
 """Paragraph indentation must be measured from content, not its hanging marker."""
 import unittest
-from conversion.common.page_reconstruction import starts_indented_paragraph
+from conversion.common.page_reconstruction import caption_panel_owners, starts_indented_paragraph
+
+
+class PanelOwnershipTests(unittest.TestCase):
+    def test_distinct_panels_and_nearby_noise(self):
+        starts = [(10, 100), (115, 100), (220, 100)]
+        boxes = [(10, 10, 110, 95), (115, 10, 215, 95), (220, 10, 320, 95),
+                 (10, 105, 320, 190), (10, 0, 320, 20)]
+        self.assertEqual(caption_panel_owners(starts, boxes, max_gap=8), [[0], [1], [2]])
+
+    def test_shared_crop_and_missing_panel_are_visible(self):
+        starts = [(10, 100), (115, 100), (220, 100)]
+        boxes = [(12, 10, 215, 95)]
+        self.assertEqual(caption_panel_owners(starts, boxes, max_gap=8, left_tolerance=3),
+                         [[0], [0], []])
 
 class HangingParagraphTests(unittest.TestCase):
     def test_wrapped_note_does_not_start_paragraph_after_number(self):

@@ -12,6 +12,23 @@ DEFAULT_HEADING = re.compile(
 DETACHED_DEBRIS = re.compile(r"^[A-Z]{1,3}$")
 
 
+def caption_panel_owners(
+    caption_starts, panel_boxes, *, max_gap, left_tolerance=0, right_inset=0
+):
+    """Find possible image owners above each caption start in source coordinates.
+
+    Return the matching box indices per caption, in caption order. An empty
+    entry suggests a missing or clipped panel. A box shared by several
+    captions suggests a merged crop. Neither is a decision to split an image.
+    """
+    boxes = tuple(panel_boxes)
+    return [
+        [i for i, (left, _, right, bottom) in enumerate(boxes)
+         if left-left_tolerance <= x <= right-right_inset and 0 <= y-bottom <= max_gap]
+        for x, y in caption_starts
+    ]
+
+
 def starts_indented_paragraph(
     line_left: float,
     *,

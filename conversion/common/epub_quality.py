@@ -26,6 +26,25 @@ def visible_text(markup: str) -> str:
     return html.unescape(TAG_RE.sub("", markup))
 
 
+def find_ocr_fragment_issues(text: str, *, paragraph: bool = False) -> list[QuoteIssue]:
+    """Flag layout fragments and a likely pronoun misread in prose."""
+    issues = []
+    # Leave notation such as "A | B" and "3 | 5" to the notation audit.
+    pronoun = re.compile(
+        r"(?:\b(?:can|could|should|would|if|when)\s+|^|[,;]\s+)"
+        r"([|¦])(?=\s+(?:[a-z]{2,}\b))", re.I
+    )
+    for match in pronoun.finditer(text):
+        i = match.start(1)
+        issues.append(QuoteIssue(i, match[1], "vertical stroke in possible pronoun position",
+                                 text[max(0, i-36):i+37]))
+    fragment = re.fullmatch(r"\s*([a-z]\.|[a-z]\.\s+[0-9]{1,3})\s*", text)
+    if paragraph and fragment:
+        issues.append(QuoteIssue(fragment.start(1), fragment[1],
+                                 "possible detached abbreviation or credit fragment", text))
+    return issues
+
+
 def find_typographic_quote_issues(
     text: str, *, report_unclosed: bool = True
 ) -> list[QuoteIssue]:

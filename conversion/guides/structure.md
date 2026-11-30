@@ -613,6 +613,12 @@ An OCR note number can touch the first word of the entry. Once the number is
 matched to the printed note and its call, restore the space and check both
 the entry's opening and the link in the packaged EPUB.
 
+Check standalone abbreviations and abbreviated numbers in margin text against
+nearby objects before assigning them to notes. A score credit can extend past
+the main text's right edge, and a split `b.` or `b. 88` can look like a new
+margin block. Reassemble the credit by baseline and horizontal adjacency,
+then verify the genuine note and its call independently.
+
 A second paragraph of a footnote may be indented like a new entry yet have no
 new symbol. Verify the printed marker and corresponding body call before
 splitting it into another note. A quotation that opens that paragraph is prose,
