@@ -19,6 +19,15 @@ still coexist with falsely italicized prose. Refresh the packaged shared audit,
 resolve every finding, and source-check new candidates beyond the original
 repairs. An unchanged list of first-pass findings is not a second pass.
 
+Review the packaged spine in reading order and keep a section-by-section log.
+Read across adjoining blocks and across captions, lists, and note boundaries.
+This is where a missing note name, an intact caption inside a fluent sentence,
+or a numbered display fused across columns can survive vocabulary and link
+checks. Check the corresponding source region and the complete surrounding
+instruction. In illustrated books, also compare short prose fragments and
+apparent headings near artwork with the source. A staff glyph can be prose,
+and a styled heading can be mistaken for an illustration.
+
 After second-pass corrections, rebuild and run the final package/reader gates;
 inspect all special repairs in that output. Recheck affected classes throughout
 the book when later changes invalidate them. Do not claim a literal word-by-word
