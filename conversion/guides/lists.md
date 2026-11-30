@@ -125,6 +125,9 @@ positions and baselines. Restore the marker to its source item before paragraph
 assembly; do not guess its owner from extraction order. Reconcile every printed
 ordinal with its item opening, including absent middle entries, and compare the
 actual source values rather than testing only a consecutive generated sequence.
+Check the original positions of an absent numeral even when the OCR recognized
+its character. It may have assigned that glyph the font of a nearby score or
+caption, causing it to be discarded before list detection.
 Keep later paragraphs inside their verified item and stop at the return to prose.
 
 For list numbering, account for both an OCR numeral and a separately extracted
