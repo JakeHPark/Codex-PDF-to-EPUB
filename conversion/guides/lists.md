@@ -156,6 +156,18 @@ it; let list layout position the marker. Audit all list items and reader exports
 for leading whitespace and duplicated literal bullets, preserving inline styles
 when removing the source marker.
 
+Route a detached marker to its same-baseline item before assigning material to
+the margin-note stream. A marker can sit just outside the inferred body margin
+while its item starts inside it. Flag marker-only blocks inside notes as well
+as in body text, and check for a corresponding item that lost its marker.
+Keep staccato dots and other notation marks in their figures. A list is only
+correct when the reader shows one marker per verified item.
+
+Several numbered entries can share one print baseline. Check the horizontal
+gaps and each number's alignment with its own text before joining the line.
+Use separate ordered items when the entries are independent, even when the
+print layout places them side by side.
+
 ## Reconstruct complete list sequences around illustrations
 
 Inventory every expected number for each list, including numbers detached by

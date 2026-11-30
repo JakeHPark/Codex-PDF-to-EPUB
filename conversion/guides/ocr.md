@@ -138,6 +138,12 @@ Use three levels of repair:
 
 Keep exact substitutions visible in a dictionary or correction file. Avoid broad dictionary-based “spell correction”; it can damage names, quotations, dialect, archaic spelling, and technical language.
 
+When a spelling or word boundary is right in the positioned source text but
+wrong in the EPUB, inspect the correction ledger as well as the joining code.
+A short substring repair can remove a genuine space from a neighboring
+compound. Test the confirmed repair and a valid lookalike, and include
+one-to-two and two-to-one word comparisons in the packaged review.
+
 Compare independent OCR at the same source location and use word disagreements
 to build a review queue for the packaged text. A nearby valid spelling from
 another extraction is a lead even when the primary OCR has high confidence.
