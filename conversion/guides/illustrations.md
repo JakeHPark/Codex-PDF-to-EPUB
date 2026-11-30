@@ -63,6 +63,17 @@ an entire score and its caption while recognizing neighboring examples cleanly.
 Review inline time signatures, metronome note values and pitch accidentals
 separately from prose and mathematical equations.
 
+Use a padded view of the full source render to audit score crops. A detector
+working from the staff or from a render with text removed can omit the very
+highest note, an instrument name at the left, or a direction below the last
+staff. Flag ink crossing each of the four proposed crop edges and compare the
+surrounding space with the source, including labels entirely outside the crop.
+Also flag adjacent prose visible inside a score crop. If a work credit shares
+a baseline with notation, remove only the credit's verified region from the
+image and keep the credit as selectable text. When proposed crops overlap,
+verify the complete system count and reading order before separating or
+combining them. Check the packaged images after rebuilding.
+
 Check the displayed polarity of extracted stencil/image-mask artwork against
 the rendered PDF. A correctly decoded one-bit payload can still show white
 notation on black because its standalone export has lost the PDF's paint-mask
