@@ -13,6 +13,12 @@ For OCR, review suspicious words and glyphs in context as well as punctuation;
 a valid-looking word or high OCR confidence does not prove the reading. Use
 lexical comparisons as candidate generators, preserving names, dialect, archaic
 spellings and foreign-language passages unless source evidence supports repair.
+Compare the packaged prose with positioned source and independent OCR around
+matching words on both sides of a disagreement. Include replacements where
+both readings are dictionary words, as well as missing short tokens, numbers,
+and signs. Ignore disagreements between different columns after checking their
+ownership. Resolve the remaining candidates from the rendered source, since
+two OCR passes can make the same mistake.
 Recheck cross-page sentences and prose/inset/list boundaries. Examine complete
 emphasis expressions and their roman neighbors: correct italic variables can
 still coexist with falsely italicized prose. Refresh the packaged shared audit,
