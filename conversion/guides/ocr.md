@@ -63,6 +63,12 @@ At a print wrap, an existing multiword compound can lose its first meaningful
 hyphen (`might-` + `have-beens` → `mighthave-beens`). Review the complete compound,
 including its remaining hyphens, rather than treating every line-end hyphen as
 discretionary. Search all occurrences of the same compound after a repair.
+Compare partially hyphenated words in the packaged text with other instances
+whose adjacent components match after dropping one hyphen. Also check which
+joins in the ledger created a component of a still-hyphenated word. This catches
+compounds that have no intact occurrence elsewhere, such as `strengthto-weight`.
+Verify candidates at their source line breaks. A join such as `wa-` + `ter-line`
+correctly produces `water-line`.
 
 Printed typography can confuse extractors. Drop caps and letter-spaced small capitals may become forms such as `A p pa R e n t ly`. Verify these against the rendered page and repair them explicitly.
 
