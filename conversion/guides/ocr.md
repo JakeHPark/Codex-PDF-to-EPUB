@@ -280,8 +280,12 @@ Pay special attention to:
   these damaged references. Preserve genuine letters, Roman labels and operators.
 - unexpected capitals inside a sentence, especially a common pronoun such as
   `It` after a comma or within a subordinate clause. Inventory every occurrence
-  across the book when one appears. Check the scan before lowercasing: proper
-  names, quotations, and title-case list labels can legitimately contain capitals;
+  across the packaged book when one appears, including notes and captions.
+  Keep letter case available during lexical comparison: case-folded alignment
+  can locate the passage but cannot catch a case-only disagreement. Check the
+  preceding punctuation and source layout as well as the letter itself. A
+  capital can be valid after a period read as a comma, or mark a caption or
+  list item merged into a sentence. Preserve valid names, quotations and labels;
 - prices whose currency sign or digits have become letters (`SlOO` for `$100`)
   or gained internal spaces (`$1 1,000` for `$11,000`); flag these in monetary
   context and confirm against the scan before repairing, rather than globally
