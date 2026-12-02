@@ -122,6 +122,12 @@ while every word is present in the wrong paragraph.
 
 ## Column fragments and scan skew
 
+Re-estimate the prose margins and gutter after assigning tables, diagrams and
+sidebars to their own regions. Their labels can outnumber the prose at some
+coordinates, especially when a large table leaves only a few lines below it.
+Inspect the first words of the shorter columns and confirm that no words cross
+the gutter into the neighboring stream.
+
 Slight scan skew can displace the baselines of adjacent fragments of one line
 by a few points. Before treating a short fragment as another column or paragraph,
 compare its horizontal gap, vertical overlap, and column gutters with the prior
