@@ -102,11 +102,11 @@ class CommaCapitalTests(unittest.TestCase):
 
 class FusedShortPhraseReviewTest(unittest.TestCase):
  def test_whole_tokens_are_review_candidates(self):
-  for token in ['toa', 'froma', 'isa', 'Isaw', 'Awax']:
+  for token in ['toa', 'froma', 'isa', 'asa', 'Isaw', 'Awax']:
    hits=find_ocr_punctuation_issues('Text '+token+' next.')
    self.assertIn('possibly fused short English phrase',{x['reason'] for x in hits})
  def test_names_and_longer_words_are_unchanged(self):
-  text='Isa Toa oasis misaligned Protoa fromage a-toa code_isa'
+  text='Isa Toa Asa Osaka casablanca a-asa code_asa oasis misaligned Protoa fromage a-toa code_isa'
   self.assertNotIn('possibly fused short English phrase',{x['reason'] for x in find_ocr_punctuation_issues(text)})
 
 if __name__=='__main__': unittest.main()

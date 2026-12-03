@@ -263,14 +263,17 @@ Pay special attention to:
 
 - fused words (`selfknowledge`, `Ihave`);
 - fused short phrases (`bea` for `be a`, `ina` for `in a`, `toa` for `to a`, `froma` for
-  `from a`, `isa` for `is a`, and starts such as `Isaw`/`Awax`), which should be repaired with
+  `from a`, `isa` for `is a`, `asa` for `as a`, and starts such as `Isaw`/`Awax`), which should be repaired with
   case-preserving whole-word matches so substrings in names such as `Karenina`
   are not damaged. Review these in English prose before correction: names such
-  as `Isa` and `Toa`, foreign words and technical identifiers are valid lookalikes.
+  as `Isa`, `Toa` and `Asa`, foreign words and technical identifiers are valid lookalikes.
   The packaged punctuation audit flags the demonstrated whole-token forms; it
   does not silently rewrite them. Include sentence-initial capitalized forms in
   the lexical review; a lowercase-only unknown-word pass misses fused articles
-  and short phrases at the start of a sentence;
+  and short phrases at the start of a sentence. Check headings and their
+  navigation labels as well as prose. Compare the neighboring words when a
+  source witness shows two or more words running together in the EPUB, even
+  if the fused form is a valid dictionary word;
 - false hyphenation at line or page breaks;
 - spaces around em dashes;
 - standalone `ol` as a possible misreading of `of`, particularly in phrases
