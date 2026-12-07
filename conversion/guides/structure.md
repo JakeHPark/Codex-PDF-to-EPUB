@@ -461,6 +461,13 @@ Join wrapped heading lines when matching fonts, consecutive baselines, and
 heading structure show that they form one title. Use the joined title in both
 body and navigation; do not join a following numbered heading or Notes label.
 
+Build navigation labels from verified heading wording and hierarchy. Preserve
+source mixed case. When converting an all-capitals display heading to mixed
+case for navigation, review acronyms, proper names, contractions and
+possessives. Generic title-casing can turn `OBJECT’S` into `Object’S` or `EST`
+into `Est`. Check the packaged labels against the linked headings, especially
+where a heading contains a note marker or introduces nested subsections.
+
 Audit every generated panel title and caption as well as paragraph text. Titles
 recovered by a separate image or colour-analysis stage can bypass the prose
 correction ledger. Check complete wording, internal word spaces and wrapped-line
