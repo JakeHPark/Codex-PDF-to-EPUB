@@ -231,8 +231,14 @@ attach it to the next letter. Test the resulting Unicode sequence as well as
 its appearance; a dot above V in oxygen-uptake notation must remain on V.
 
 Keep punctuation belonging to the surrounding sentence outside inline math
-assets, including a following comma, colon, semicolon, or full stop. Preserve
-punctuation internal to mathematical expressions. Formula images must use black
+assets, including a following comma, colon, semicolon, or full stop. Inspect
+the leading edge too: the closing parenthesis of a prose label such as
+`(A)` can be captured with the first variable that follows it. Recover the
+complete label as text and retain any fences belonging to the mathematical
+expression. For positioned text and vector crops, compare boundary glyphs
+with their roles in the surrounding source line. Recompute the crop after
+moving a glyph so the image does not retain its whitespace.
+Formula images must use black
 ink on solid white backgrounds and must scale with surrounding text; check their baseline,
 size, complete fences, and scripts in a reader preview. Audit all instances of
 a discovered failure, not only the reported example. Include stacked

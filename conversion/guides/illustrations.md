@@ -577,8 +577,10 @@ associate every member explicitly, with linked figure labels if needed. Keep
 multi-panel artwork that has a single source figure number together.
 
 A reflowable caption must not duplicate a figure number already baked into its
-image. Crop the artwork itself and exclude the external printed label, using
-the white gutter between art and label. Preserve letters, scales, diagrams and
+image. Recover the full numbered caption in selectable text, including captions
+above tables, and remove it from the graphic crop. Verify that the caption's
+last line, credit, note marker or centered formula has been recovered before
+using the gutter after it as the crop edge. Preserve letters, scales, diagrams and
 other labels that are actually inside the artwork. Compare all four crop edges
 against the rendered page and the positioned label boxes. Even a sliver of an
 exterior label can leave cropped letters, and OCR boxes can miss the outermost
