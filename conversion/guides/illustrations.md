@@ -405,7 +405,13 @@ assign each direction to its measure, including labels below the staff. A word
 between two scores can belong to either one. Keep bibliographic credits and
 ordinary exercise prose selectable. Check for scores misclassified as generic
 illustrations by looking for parallel staff lines in the images as well as
-using existing asset labels. When repairing from cached evidence, preserve the
+using existing asset labels. Look for regularly spaced staff lines in local
+horizontal bands as well as across the full image. A short staff or an image
+with several panels may have no full-width lines. Reconcile candidate
+directions outside the crop against the source even if no ink crosses the
+boundary. Multi-line labels can sit entirely below the staff. Flag unusually
+short images near prose for a separate check for headings captured as art.
+When repairing from cached evidence, preserve the
 existing notation pixels and draw a position-dependent label only when its
 wording and alignment are verified. Record any crop boundary the evidence
 cannot resolve.
