@@ -71,11 +71,15 @@ for adapter requirements and the deliberately limited meaning of a runner pass.
 ## Cover, metadata and EPUB container
 
 Every EPUB must include at least a minimal cover image, including academic
-papers and other short works. Prefer a usable source cover; if none is supplied,
-generate a simple, legible typographic cover with the correct title and author
-(and subtitle when useful). Do not invent publisher branding or imply that a
-generated cover is the original. An ordinary XHTML title page alone does not
-satisfy this requirement. Embed the image locally, declare it in the manifest
+papers and other short works. Use a supplied cover or a usable original cover
+from the source. If neither exists and the work has a clear lead image, use
+that image in the cover. Preserve its aspect ratio and keep the title and author
+legible at thumbnail size. Carry over any source image credit in the caption
+or publication note. If the work has no clear lead image, create a simple
+typographic cover with the correct title and author, plus the subtitle when
+useful. Do not invent publisher branding or imply that a generated cover is
+the original. An ordinary XHTML title page alone does not satisfy this
+requirement. Embed the image locally, declare it in the manifest
 with EPUB 3 `properties="cover-image"`, and put a responsive cover document
 first in the spine. Include legacy cover metadata when needed for reader
 thumbnails. Verify the packaged image, cover metadata, reading order, thumbnail
