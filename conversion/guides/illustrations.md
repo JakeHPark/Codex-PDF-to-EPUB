@@ -394,6 +394,18 @@ source crop or reconstructing the original positions from verified coordinates
 if the score already exists as a separate image. Add a readable text
 alternative and remove any duplicate run of labels from the surrounding prose.
 
+Audit score ownership in both directions. Inspect short text blocks immediately
+before and after every score, then inspect every crop edge for the continuation
+of a clipped word, arrow, slur, fingering or dynamic. Use source coordinates to
+assign each direction to its measure, including labels below the staff. A word
+between two scores can belong to either one. Keep bibliographic credits and
+ordinary exercise prose selectable. Check for scores misclassified as generic
+illustrations by looking for parallel staff lines in the images as well as
+using existing asset labels. When repairing from cached evidence, preserve the
+existing notation pixels and draw a position-dependent label only when its
+wording and alignment are verified. Record any crop boundary the evidence
+cannot resolve.
+
 Inventory difficulty symbols and their labels independently of exercise photos.
 A single embedded bitmap may combine a photograph and a rating band while the
 label remains live PDF text. Split at the verified photo/band boundary, retain

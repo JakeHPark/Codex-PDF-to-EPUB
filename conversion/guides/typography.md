@@ -25,6 +25,13 @@ can be satisfied by merely generating a report.
 
 ## Recover source emphasis and digital font semantics
 
+In music instruction, audit standalone dynamics such as *f*, *ff*, *p* and
+*pp* in prose even if the extraction shows no style change. Match their use
+against the source and mark them in italic where printed as musical symbols.
+Distinguish them from figure panel labels, pitch names, pagination
+abbreviations and ordinary words between dynamics. Verify that those
+lookalikes keep their source style.
+
 For digitally typeset PDFs, first inspect embedded font glyphs as well as font
 names, sizes, and baselines. Some fonts encode small capitals and superscript
 digits as glyph variants (`N.sc`, `Tsmall`, `one.super`, `onesuperior`) while the
