@@ -387,6 +387,13 @@ been interleaved.
 
 ## Illustrated exercise lists and numbered subsection titles
 
+Horizontal instructions above a musical staff can describe changes at
+specific beats or measures. Dashes between the labels may show the span
+between changes. Keep these instructions aligned over the score, using the
+source crop or reconstructing the original positions from verified coordinates
+if the score already exists as a separate image. Add a readable text
+alternative and remove any duplicate run of labels from the surrounding prose.
+
 Inventory difficulty symbols and their labels independently of exercise photos.
 A single embedded bitmap may combine a photograph and a rating band while the
 label remains live PDF text. Split at the verified photo/band boundary, retain

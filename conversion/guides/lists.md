@@ -135,6 +135,14 @@ full stop. Adding a full stop to the numeral without consuming its separate
 glyph creates forms such as `1.. Fish`. Normalize the verified marker before
 paragraph assembly, then check the complete semantic number sequence.
 
+Compare the effective number of each ordered item, including `start` and
+`value`, with any literal numeral at the beginning of its content. The
+reader can display both numbers even when a text export shows only one.
+When the source uses numbered subsection headings, keep each numeral in its
+heading and give the peer headings the same level. When the source uses
+numbered categories with supporting bullets, put the bullets inside the
+corresponding numbered item, even when a margin note or page turn intervenes.
+
 When a numbered opening uses separate spans for the marker and drop cap, check
 the complete visible text after flattening that display typography. Retain an
 explicit space between the closing marker and first word, such as `(1.) After`.
