@@ -62,6 +62,10 @@ on the same baseline. Check numbering against the visible pages: OCR can miss
 an entire score and its caption while recognizing neighboring examples cleanly.
 Review inline time signatures, metronome note values and pitch accidentals
 separately from prose and mathematical equations.
+Search prose for metronome values with a missing or OCR-substituted note glyph
+before the equals sign, especially after tempo directions. Verify the actual
+note value and any dot in the source. Keep the mark as inline notation when
+the reader can display the verified glyph.
 
 Use a padded view of the full source render to audit score crops. A detector
 working from the staff or from a render with text removed can omit the very
@@ -405,6 +409,11 @@ using existing asset labels. When repairing from cached evidence, preserve the
 existing notation pixels and draw a position-dependent label only when its
 wording and alignment are verified. Record any crop boundary the evidence
 cannot resolve.
+When the authoritative PDF becomes available after a cache-based repair,
+revisit every reconstructed artwork label and previously clipped marking.
+Render the complete compound object directly from the source and keep the
+reviewed XHTML placement. Preserve the original arrows, slurs, fingering,
+spacing and type instead of carrying forward a reconstructed label.
 
 Inventory difficulty symbols and their labels independently of exercise photos.
 A single embedded bitmap may combine a photograph and a rating band while the
