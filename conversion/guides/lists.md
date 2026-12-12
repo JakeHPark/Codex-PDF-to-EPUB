@@ -178,6 +178,17 @@ print layout places them side by side.
 
 ## Reconstruct complete list sequences around illustrations
 
+For a worked example with a score or diagram, reconcile the standalone label,
+its introduction, any source credit and its numbered panel explanations as
+distinct blocks. Check the printed baselines and the image itself when an
+example number is doubled, missing, or seems to begin the next paragraph.
+Keep positional panel numbers in the graphic and group their separate prose
+explanations into an ordered list, including verified continuation paragraphs.
+If the display label or source credit is recovered as selectable text, inspect
+the new crop for duplicates while preserving labels that are part of the
+diagram or notation. Check the example sequence and the return to prose in
+the reader, including where a label or score falls near a page break.
+
 Inventory every expected number for each list, including numbers detached by
 oversized typography or mistaken for punctuation. A printed number may be
 missing entirely from OCR even when the entry's label is present. Recover it
