@@ -130,6 +130,14 @@ its character. It may have assigned that glyph the font of a nearby score or
 caption, causing it to be discarded before list detection.
 Keep later paragraphs inside their verified item and stop at the return to prose.
 
+When a source introduces a named or counted sequence, inspect plain paragraphs
+immediately before, between, and after existing ordered-list fragments. Some
+ordinals may have survived as native markers, some as leading text, and others
+may be missing. Reconcile all item openings with their printed markers and
+assemble one list across those formats. Keep hanging continuations with their
+items. For score commentary, preserve shared or skipped panel labels as printed
+and distinguish them from both ordinary list numbering and marginal note calls.
+
 For list numbering, account for both an OCR numeral and a separately extracted
 full stop. Adding a full stop to the numeral without consuming its separate
 glyph creates forms such as `1.. Fish`. Normalize the verified marker before

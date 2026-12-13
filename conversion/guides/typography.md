@@ -890,11 +890,14 @@ spacing while reviewing ambiguous hyphens separately.
 Keep punctuation and spaces separating multiple addresses outside that cleanup;
 two URLs separated by a semicolon must remain distinct text and link targets.
 
-Once an English book's unspaced em-dash convention is verified, remove extraction
-whitespace beside its sentence dashes after physical line joining, including in
-captions. A dash at the end of a printed line must not inherit a space before
-the next word. Keep deliberately spaced display typography and other language
-conventions outside this prose normalization.
+In English prose, review every space–hyphen–space (` - `) after line joining.
+Replace it with an em dash when it serves as sentence punctuation. By default,
+use an unspaced em dash, including in headings and captions. Check both sides
+across inline styles and links, and update matching navigation labels. Preserve
+hyphens that are correct in context, including notation separators, and keep
+subtraction, ranges, compounds, identifiers, deliberately spaced display
+typography and other language conventions in their appropriate forms. Audit the
+remaining spaced hyphens individually rather than assuming every match is prose.
 
 Line-end hyphen handling must include numeric compounds, not only alphabetic
 words. A wrapped `42-` followed by `inch` should retain the hyphen without a
