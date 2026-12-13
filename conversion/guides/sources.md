@@ -452,3 +452,10 @@ the complete retained text before omitting a decorative duplicate. Do not remove
 unique quotations or authored marginal notes by this heuristic. Preserve a
 publisher's substantive textual-correction note separately from the essay, while
 omitting unrelated site biography, recommendations, and subscription forms.
+
+Check for recommendation blocks inside the article body. An “Also see” or
+“Read more” prompt can be the last line of a substantive paragraph or note,
+with its matching link list or embedded card in the following blocks. Remove
+the promotional line and the associated blocks together, and retain the
+preceding prose, scholarly citations and links that support the argument.
+Verify both sides of the omission in the packaged reading stream.
