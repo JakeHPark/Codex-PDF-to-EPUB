@@ -406,6 +406,13 @@ Inspect neighboring prose as well as the equation itself. A successful ZIP/XML
 check, glyph count, correct background, or text export alone is never
 sufficient evidence that mathematical rendering is correct.
 
+Review typography and punctuation flags in their rendered context. An
+italic variable followed by a roman subscript can look like partial-word
+emphasis in plain text. A superscript asterisk or a fraction slash can look
+like a note call or a damaged letter. Check the markup and scan before changing
+them. Also inspect stray quotes, exclamation marks, and percent signs next to
+numbers: raised exponents and subscripts can be lost or read as punctuation.
+
 Inventory unnumbered diagrams too. Search for substantial vector paths and
 visible image placements outside the numbered figure/table and equation
 inventory, then review each candidate against its source page. An image
