@@ -807,6 +807,16 @@ Check the complete rectangular photo against the scan, including the inner
 gutters. One crop may span neighboring photos, a separate score or a caption,
 even when the crop is sharp and the visible figure number is correct.
 
+When two objects share a continuous background, trace their outlines at
+different heights before choosing a split. A hand, plinth or case corner can
+cross an otherwise clear gutter, so a single vertical cut can clip one object
+and leave a fragment in its neighbor. Review the source outside all four crop
+edges before trimming. If the smallest rectangles that contain both complete
+objects overlap, keep each complete outline and confine any cleanup to the
+intruding fragment. Use verified empty background from the same source where
+it matches. Record the source and destination rectangles and verify that every
+pixel outside the recorded patch still matches the native crop.
+
 The full rectangle of an instructional panel includes its heading, introductory
 text, every list column, diagram, and caption. A rectangle starting at the
 picture or lower half of the box silently leaves its upper text in the main
