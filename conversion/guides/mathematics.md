@@ -413,6 +413,13 @@ like a note call or a damaged letter. Check the markup and scan before changing
 them. Also inspect stray quotes, exclamation marks, and percent signs next to
 numbers: raised exponents and subscripts can be lost or read as punctuation.
 
+Inspect the live markup when a flattened text export makes a fraction look
+like a fused number. A stacked fraction must have a complete numerator and
+denominator, with no redundant division slash. Inside explicit subscript or
+superscript markup, use normal digits so the reader applies sizing and position
+once. Check nearby operators at the baseline, including plus signs that an
+OCR repair can accidentally leave inside a script.
+
 Inventory unnumbered diagrams too. Search for substantial vector paths and
 visible image placements outside the numbered figure/table and equation
 inventory, then review each candidate against its source page. An image
