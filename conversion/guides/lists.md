@@ -108,6 +108,13 @@ continuations instead of hanging indents. Derive the item's continuation edge
 from the source; do not use its indented opening label as that edge. Validate
 the complete item and the return to ordinary prose in both cases.
 
+If a numbered sequence seems to begin at 2, check the preceding paragraph for
+a first marker fused to its opening word (`1.Humans`) or misread as a letter
+(`I.`). Remove the recovered marker from the item text and verify that it and
+the following items render as a single numbered list. Also check for markers
+embedded in an item already recognized as a list: a printed run-in sequence
+can put the next number at the end of a line, above the text it introduces.
+
 An oversized numeral may also be fused into the previous line's last word
 (`forts.4`, for example), or recognized as two letter-shaped pieces. Compare
 independent OCR and the scan, split the text/geometry at the real line boundary,
