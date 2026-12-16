@@ -842,6 +842,11 @@ to an obsolete page anchor in a PDF made from another ebook. Recover the complet
 reference from the joined text and verify its named section, figure or definition
 against the target content. Rebuild faulty internal links without changing the
 surrounding prose, and distinguish repeated figure numbers in separate appendices.
+When the prose describes a particular panel, experiment, or state, verify that
+the numbered illustration actually depicts it. If a source misnumbering also
+appears in the caption, reconcile both occurrences against the drawing and
+record the correction. Keep a separate destination for each reconstructed panel
+and verify both endpoints of a figure range or joined reference.
 
 Parse whole print-page reference expressions, including comma-separated and
 `and`-joined references as well as ranges. Give each distinct destination a
