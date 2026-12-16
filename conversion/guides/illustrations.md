@@ -544,6 +544,9 @@ the new reading sequence; a numbered-figure inventory is not a panel inventory.
 Where picture credits are retained, link captions to their source-supported
 credit entry. Resolve page/position codes against source regions; do not assign
 one of several photographers solely because their entries share a page number.
+For a credit that names a particular position, verify that its return link
+lands on that image after reflow. If one entry credits several separate images,
+give each image its own destination.
 Record ambiguous associations instead of inventing a specific attribution.
 Reserve reader viewport space for the selectable caption; a near-full-height
 image can push it onto an otherwise empty page even inside one figure. Review
