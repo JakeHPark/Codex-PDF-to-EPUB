@@ -30,7 +30,14 @@ Read across adjoining blocks and across captions, lists, and note boundaries.
 This is where a missing note name, an intact caption inside a fluent sentence,
 or a numbered display fused across columns can survive vocabulary and link
 checks. Check the corresponding source region and the complete surrounding
-instruction. In illustrated books, also compare short prose fragments and
+instruction.
+
+For reading-stream inventories, account for the directly owned text of a list item
+before its nested figure, list, or continuation paragraph. Omitting the whole
+parent makes an intact instruction look missing and leaves its text outside
+the audit. Count nested blocks separately to avoid duplicated prose.
+
+In illustrated books, also compare short prose fragments and
 apparent headings near artwork with the source. A staff glyph can be prose,
 and a styled heading can be mistaken for an illustration.
 

@@ -796,6 +796,13 @@ order by panel and verify that each caption continues at its own horizontal
 indent. For split images, check that each panel reference lands on the correct
 crop and that the shared figure number appears once.
 
+In engraved examples arranged in rows, assign each alternative to its printed
+row before cropping columns. A broad right-hand crop can collect alternatives
+from consecutive rows, while a narrower left-hand crop can lose half a pattern.
+Preserve both alternatives and their comparison in one crop when they fit at
+reader size. Check that a connector such as “or” appears once and never trails
+an unrelated label. Keep notation, arrows, and fingering with the score.
+
 Check the following source page for a repeated figure number or a continuation
 of the panel letters. Keep those panels in the same figure sequence, link
 individual references to their panels, and suppress print continuation labels
