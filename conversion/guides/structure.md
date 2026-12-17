@@ -819,6 +819,10 @@ synonyms, and subtopics. Retain or rebuild it when the user requests it or when
 its references can be converted to verified links to the relevant passages or
 preserved print-page anchors. Do not treat reflowed reader page numbers as
 equivalent to the original print pagination.
+When a thematic index gives one link per entry, inspect all cited folios for the
+defining passage. The first citation can be an incidental mention in a preface
+or a different chapter. Use the entry's category and the passage itself to
+verify the destination, and retain the print reference in the build evidence.
 
 For a structured HTML source, inspect existing index links before deciding to
 omit its index. If the references already target print-page anchors, preserve
