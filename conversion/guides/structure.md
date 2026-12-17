@@ -86,6 +86,11 @@ use a separate character map for the joined text. Infer the body margin robustly
 from ordinary full-width lines, allowing for page skew; a single dust speck at
 the extreme left must not define the margin. Audit both unusually short
 paragraphs and runs of lowercase continuations after reconstruction.
+When a multi-column checklist ends beside a new full-width paragraph, test
+both columns' last entries against the scan. The paragraph's first line can
+attach to one column's last item while its continuation appears after both
+columns. Restore the whole paragraph after the complete list, and verify the
+last item on each side.
 
 On slanted leaves, estimate the text edge at each line's vertical position,
 rather than using one left coordinate for the whole page. Fit ordinary lines
