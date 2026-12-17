@@ -34,6 +34,8 @@ from root-level XHTML filenames to document elements. Pass TOC entries as
 relative to `work`; provide a JPEG or PNG via `cover_asset` (default `cover.png`).
 An optional `work/base-style.css` replaces the bundled default stylesheet.
 `extra_css` appends book-specific styles. Ensure the output directory exists.
+For a single short work, pass `include_contents_page=False` to begin reading
+after the cover while keeping the reader's EPUB and legacy navigation.
 
 The helper writes the cover page and both navigation formats, assembles the
 spine and manifest, and returns the finished ZIP’s SHA-256. Pass a timezone-aware

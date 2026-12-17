@@ -124,7 +124,8 @@ def _member_name(name):
 
 def package(work, output, title, authors, documents, headings, assets=(), *,
             cover_asset='cover.png', subtitle=None, date=None, language='en',
-            contents_label='Contents', identifier=None, extra_css='', modified=None):
+            contents_label='Contents', identifier=None, extra_css='', modified=None,
+            include_contents_page=True):
     """Write a complete EPUB atomically and return its SHA-256.
 
     Documents map root-level XHTML filenames to lxml elements, in spine order.
@@ -133,6 +134,8 @@ def package(work, output, title, authors, documents, headings, assets=(), *,
     Assets and an optional base-style.css are read from work. The cover must
     be a local JPEG or PNG and is included automatically. Supply a timezone-
     aware modified datetime for reproducible bytes with the same runtime.
+    Set include_contents_page=False to retain navigation without a standalone
+    contents page in the reading order.
     """
     work, output = Path(work), Path(output)
     authors, headings, assets = tuple(authors), tuple(headings), tuple(assets)
@@ -215,6 +218,8 @@ def package(work, output, title, authors, documents, headings, assets=(), *,
             item.set('properties', ' '.join(properties))
     spine = E.SubElement(opf, OP + 'spine', toc=ids['toc.ncx'])
     for name in documents:
+        if name == 'nav.xhtml' and not include_contents_page:
+            continue
         E.SubElement(spine, OP + 'itemref', idref=ids[name])
     guide = E.SubElement(opf, OP + 'guide')
     E.SubElement(guide, OP + 'reference', type='cover', title='Cover', href='cover.xhtml')

@@ -33,13 +33,14 @@ class PackageTest(unittest.TestCase):
             ('appendix.xhtml', 'Appendix', 1),
         ]
 
-    def build(self, headings=None):
+    def build(self, headings=None, **options):
         return package(
             self.work, self.output, 'Example', ['Author A', 'Author B'],
             self.documents, self.toc if headings is None else headings,
             cover_asset='images/cover page.jpg', subtitle='A short example',
             language='fr', contents_label='Sommaire',
             modified=datetime(2020, 1, 2, tzinfo=timezone.utc),
+            **options,
         )
 
     def test_matching_navigation_and_portable_cover(self):
@@ -60,6 +61,16 @@ class PackageTest(unittest.TestCase):
             self.assertEqual([x.text for x in meta.findall(DC + 'creator')], ['Author A', 'Author B'])
             self.assertEqual(meta.find(DC + 'language').text, 'fr')
             self.assertEqual(meta.find(DC + 'title' + '[@id="subtitle"]').text, 'A short example')
+
+    def test_navigation_without_contents_page(self):
+        self.build(include_contents_page=False)
+        self.assertEqual(container_check(self.output)['spine_items'], 3)
+        with ZipFile(self.output) as z:
+            opf = E.fromstring(z.read('EPUB/package.opf'))
+            nav = opf.find(f'.//{OP}item[@properties="nav"]')
+            self.assertEqual(nav.get('href'), 'nav.xhtml')
+            self.assertNotIn(nav.get('id'), [e.get('idref') for e in opf.find(OP + 'spine')])
+            self.assertIn('EPUB/toc.ncx', z.namelist())
 
     def test_reproducible_build_and_rejection_preserves_existing_output(self):
         first = self.build()
