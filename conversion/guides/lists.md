@@ -221,6 +221,16 @@ current list together after its final item when that gives the clearest reading
 order. Validate both the list's item membership and the neighboring figure IDs;
 text coverage and figure counts alone cannot establish correct placement.
 
+Flag two adjacent lists separated only by a figure, and ordered lists that
+restart with the next value after one or more paragraphs. Check the printed
+markers and hanging indents before joining them. The figure may belong to the
+next item, illustrate the whole group, or start a new worked example with an
+omitted heading. Use the local instruction and score labels to find its
+owner. Keep matching continuation paragraphs inside their item.
+When an item has continuation blocks, give its opening text a paragraph too.
+A reader may join bare opening text to the first continuation in its text
+export, even when the EPUB visually separates them.
+
 ## List continuity across column changes
 
 A new heading or short list low in one column can precede the continuation of
