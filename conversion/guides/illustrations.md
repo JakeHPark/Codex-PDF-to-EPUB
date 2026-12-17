@@ -814,6 +814,15 @@ destination. A destination that exists can still open the wrong demonstration.
 If the printed figure number sits beside panel (b), use the panel order and
 their labels to assign the whole group. A link to panel (a) should open that
 panel. Keep the shared number once, on the first panel in the reading order.
+Include unlinked figure mentions in this comparison. A misread panel letter
+can turn a valid reference into an apparently nonexistent figure number.
+Reconcile gaps in the caption sequence with the scan, checking for labels
+absorbed into headings, captions joined to nearby prose, and figures
+misclassified as other kinds of artwork. When a verified direct link identifies
+the example, omit any redundant link left over from its printed folio.
+Test tall, narrow diagrams at a small reader page size. Cap their display width
+when enlarging them to the full text width would separate the complete graphic
+from its caption. Keep the image itself at the recovered resolution.
 
 Inventory panel rows from the scan independently of the proposed assets. For
 individually captioned photos, compare the number, positions, and letters of
