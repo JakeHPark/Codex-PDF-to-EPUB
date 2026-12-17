@@ -581,6 +581,11 @@ exported text and the reader layout, since character coverage can pass despite
 an incorrect paragraph boundary.
 
 Never leave a printed footnote embedded between ordinary prose paragraphs.
+A footnote can continue at the bottom of the next page without a repeated
+number, even when that page starts no new notes. If the body resumes mid-sentence
+across a page boundary, check the lower small-type region for a rule, a font-size
+change, and continuity with the preceding note. Rejoin the body and the note
+independently, and retain paragraph breaks within the note.
 
 Chapter-opening pages can carry a symbolic note attached to the title, byline,
 contributor biography or ordinary prose. Inventory asterisks and other symbols
