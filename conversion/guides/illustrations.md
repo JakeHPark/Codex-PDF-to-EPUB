@@ -62,10 +62,17 @@ on the same baseline. Check numbering against the visible pages: OCR can miss
 an entire score and its caption while recognizing neighboring examples cleanly.
 Review inline time signatures, metronome note values and pitch accidentals
 separately from prose and mathematical equations.
+Keep accidentals in the comparison tokens. A word-only comparison can make
+different pitches look identical or report a missing accidental where the
+EPUB has the correct glyph. If a bare pitch name appears as a heading, check
+whether it came from a redundant margin tab beside a complete instruction.
 Search prose for metronome values with a missing or OCR-substituted note glyph
 before the equals sign, especially after tempo directions. Verify the actual
 note value and any dot in the source. Keep the mark as inline notation when
 the reader can display the verified glyph.
+Check short tempo tables in paginated output. If the full table fits on one
+reader page, keep its rows together so a single tempo does not get stranded
+on the next page.
 
 Use a padded view of the full source render to audit score crops. A detector
 working from the staff or from a render with text removed can omit the very
