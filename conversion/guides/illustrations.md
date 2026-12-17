@@ -809,6 +809,12 @@ individual references to their panels, and suppress print continuation labels
 after recording their ownership. Search the final reading stream for detached
 or repeated captions, including wrapped caption tails without a panel letter.
 
+Compare the figure and panel named in each link with the caption at its
+destination. A destination that exists can still open the wrong demonstration.
+If the printed figure number sits beside panel (b), use the panel order and
+their labels to assign the whole group. A link to panel (a) should open that
+panel. Keep the shared number once, on the first panel in the reading order.
+
 Inventory panel rows from the scan independently of the proposed assets. For
 individually captioned photos, compare the number, positions, and letters of
 the printed panels with the final crops. If adjacent captions share a crop,
