@@ -639,6 +639,12 @@ an ordinary word (`“secondary effects’`) can be classified as an apostrophe,
 leaving the double opener as the only detectable defect. Do not suppress all
 unclosed findings to accommodate continued quotations. Review those exceptions
 individually, with source evidence and exact block fingerprints.
+Run the balance check on display quotations too. A typeset display quotation
+may have a lone outer mark even when its indentation establishes the full
+quotation. If the EPUB already represents it as a blockquote, remove the stray
+outer mark while retaining any quoted dialogue inside the block. In dialogue,
+check the text on both sides of an ellipsis before deciding whether the nearby
+mark opens a quotation or closes a speaker's unfinished sentence.
 Plural possessives inside a quoted title also need special care: in
 `“‘Haddocks’ Eyes.’”`, the mark after `Haddocks` is an apostrophe and the mark
 after `Eyes.` closes the inner quotation. A checker that counts the possessive
