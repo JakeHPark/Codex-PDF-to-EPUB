@@ -151,6 +151,12 @@ For digital PDFs, reconcile the complete retained character stream and italic
 stream with packaged XHTML, after documented ligature, whitespace and verified
 line-break transformations. Keep separate coverage checks for notes and objects;
 reordering a captured table into cells cannot excuse missing surrounding prose.
+When reconstructing a line from positioned spans, preserve character order
+inside each span. Ligatures can expand to zero-width characters whose coordinates
+overlap the next glyph. Sorting those characters by position can turn “The”
+into “Teh” or split “effects” even when the PDF text is correct. Use geometry
+to order the spans and to place mathematical scripts, then compare ordinary
+words against the original character order.
 Recover raised note digits from actual spans/geometry, inventory every note, and
 validate the full chapter sequence plus all forward and return links. A note
 marker may sit a few points away from the usual margin; use its raised-number
