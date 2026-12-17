@@ -819,6 +819,14 @@ indented entries: a threshold fitted only to entry text can place right-column
 headings in the left column. Assert the category owning each group of entries.
 A resolving hyperlink does not prove a valid label or category.
 
+For an index of musical examples or other illustrations, link to the example
+itself when its identity can be verified. Compare the creator, work, movement
+and bar or example number with the caption and with the placement of that
+caption on the source page. Several examples can share a folio. If a score
+credit contradicts its index heading, review the neighboring rows for a
+misgrouped or duplicate entry. Keep an unresolved reference at its stated
+folio and record that the individual example could not be verified.
+
 A curated index can add value beyond literal text search by grouping concepts,
 synonyms, and subtopics. Retain or rebuild it when the user requests it or when
 its references can be converted to verified links to the relevant passages or
