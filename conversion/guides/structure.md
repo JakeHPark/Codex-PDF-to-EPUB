@@ -751,6 +751,15 @@ Remove the entire OCR marker cluster, including false leading digits, quote shap
 
 Make this release-blocking: all packaged XHTML—not only the main body—must contain zero unresolved `°`, `®`, or `©` marker glyphs (apart from individually verified legitimate uses), zero leaked internal placeholders, and the expected number of recovered `<sup>` references. Also inspect reader-exported text, because page-bottom bleed-through in the notes can be joined to a valid note on the following page and evade body-only checks. When a glyph class is discovered late, rebuild and rerun the check across the entire book rather than adding a single contextual exception.
 
+When a bare number interrupts otherwise continuous prose or trails a
+short list label, compare its horizontal position with the body, margin
+notes, and captions on the source page. A numeral in a marginal note can
+be assigned to an unrelated body line on the same baseline even when the
+complete note already appears elsewhere in the EPUB. Remove the duplicate
+from the body after confirming the note retains the value or a verified
+link. Rerun the scan across the book and keep legitimate counts, years,
+measurements, and notation.
+
 ## Note markers inside headings
 
 A heading can contain a note reference in the middle of its wording. Retain
