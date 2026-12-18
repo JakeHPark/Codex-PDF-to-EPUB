@@ -830,6 +830,11 @@ quotation globally merely to clear the audit.
 
 ## Language-aware punctuation spacing
 
+Flag horizontal whitespace between a numeral and its percent sign. When the
+English source or house style uses closed percentages, restore forms such as
+`5%` and check the visible text across inline elements. Preserve spacing that
+belongs to the passage’s language, scientific style, or notation.
+
 In ordinary English prose, flag spaces immediately inside opening quotation
 marks, immediately before closing quotation marks (`Confusion. ”`), and
 before semicolons, colons, question marks and exclamation marks.
