@@ -166,11 +166,15 @@ and word-only text comparisons cannot detect this missing separator.
 
 ## Semantic bullets and clean item text
 
-A printed bullet can OCR as a lowercase `e` or another small letter. Flag
-leading or detached candidates across the whole reading stream. Confirm the
-printed dot, marker width, and alignment with the adjacent item text before
-restoring a semantic bullet. For split text and marker regions, classify the
-marker before deciding whether it belongs to the main column or margin.
+A printed bullet can OCR as a letter, a pair of letters such as `Ii`, or a
+symbol such as `®`. Flag short prefixes at paragraph and list-item starts,
+and scan plain paragraphs beside lists even when no prefix survives. Compare
+the printed dot, marker width, and alignment with neighboring items before
+restoring a semantic bullet. The alternate OCR may misread the same dot
+differently. Rejoin the adjacent list blocks if the scan shows one continuous
+list. Keep indented, unmarked continuations inside their owning item and
+preserve real headings, register marks, and Roman numerals. For split text and
+marker regions, classify the marker before routing it to the body or margin.
 
 Represent printed bullets as semantic `ul`/`li` markers and remove the literal
 bullet and its following source whitespace from the item text. Each item should
