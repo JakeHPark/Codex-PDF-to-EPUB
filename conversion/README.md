@@ -26,6 +26,18 @@ or actual proofreading.
 
 ## Prototype early
 
+Stop the initial reading as soon as you can name the source you will sample,
+the page or section, and the first reversible command or edit. Record that
+next action in `STATUS.md` and execute it. If the edition is uncertain, record
+the assumption and sample a likely source while the choice remains provisional.
+
+Consult a guide when a current step raises a specific question that could
+change what you do next. If a reread produces another checklist, take the
+first executable item and save its result or error before expanding the plan.
+Leave questions about later stages in `STATUS.md` until the workflow reaches
+them. For example, a two-column page can be extracted and the raw output saved
+before you decide how to order captions or link notes.
+
 After identifying the source and starting `STATUS.md`, save the first useful
 piece of work in `tmp/pdfs/<book>/`. A page of raw extraction, a rough text
 dump, a partial script, or the first few XHTML blocks is enough. Use whatever

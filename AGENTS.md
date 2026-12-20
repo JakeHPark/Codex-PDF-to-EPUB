@@ -6,11 +6,14 @@ Treat extraction as source recovery. Keep every correction reproducible.
 
 ## Start here
 
-1. Read this file and [the tooling workflow](conversion/README.md).
-2. Identify the authoritative edition and source type using the table below.
-3. Save a small first extraction or draft and run it through packaging.
-   Follow [the prototype workflow](conversion/README.md#prototype-early),
-   then use the detailed guides as you work on the features they cover.
+1. Read this file and the [prototype workflow](conversion/README.md#prototype-early).
+2. Identify the likely source and choose one representative page or section.
+   Once you can name a useful, reversible extraction or build step, write
+   the first artifact and run that step. Record any provisional source choice
+   in `STATUS.md` and resolve it before release.
+3. Read the relevant guide section when you reach the feature it governs.
+   Reopen a guide for a specific question raised by the source or a test run.
+   Keep the next action in `STATUS.md` so rereading does not restart planning.
 4. Use the [release gates](#release-gates) on every conversion or rebuild.
    Read [validation details](conversion/guides/validation.md) before release.
 
@@ -68,7 +71,7 @@ Do not substitute another edition or translation merely because it is easier.
 
 ## Load rules for the book's features
 
-| Feature or observed failure | Read before handling it |
+| Feature or observed failure | Consult when working on it |
 | --- | --- |
 | Chapter/part boundaries, paragraphs, dialogue, notes, indexes, print references or keeping a source-page dedication together | [Structure](conversion/guides/structure.md) |
 | Bullets, numbering, nesting, hanging continuations or lists interrupted by columns/images | [Lists](conversion/guides/lists.md), plus typography for label styles |
