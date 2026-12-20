@@ -45,6 +45,31 @@ Use the first full draft EPUB to verify detailed text, typography, layout,
 navigation and links against the source. Fix findings in the recipe, rebuild,
 and run the final checks on the actual deliverable.
 
+### Why small runs help
+
+- **Narrow the cause of a failure.** If the first build includes extraction,
+  reading order, note links, figures and packaging all at once, a missing
+  paragraph might come from any stage or from the way two stages pass data.
+  Once a representative page exports correctly, add one feature and rerun the
+  same sample. If adding captions makes text disappear, start with the caption
+  changes and how they interact with the working reading order.
+- **Discover constraints by running the conversion.** Some behavior only
+  becomes visible in the actual toolchain. A caption and the following
+  paragraph can look separate in XHTML but run together in the Calibre text
+  export. A small build exposes that boundary problem while the example is
+  easy to inspect.
+- **Test assumptions before later work depends on them.** If the first
+  reading-order pass mixes two columns, later paragraph joins, emphasis spans,
+  and note links can all attach to the wrong text. Check a representative
+  two-column page before applying those later stages to every chapter. This
+  is the same reason to pressure-test pipework before closing the wall.
+- **Keep intermediate products that can be inspected and reused.** Positioned
+  extraction is useful for finding where a line came from. Reconstructed text
+  can be proofread on its own. A draft EPUB shows what a reader actually gets.
+  Seeing those artifacts can reveal that a proposed cleanup is unnecessary,
+  that a small-looking defect affects the whole book, or that the source
+  supports an option you hadn't considered.
+
 ## Source-specific starting points
 
 **Reliable digital PDF.** Inspect positioned spans and actual visible fonts.
