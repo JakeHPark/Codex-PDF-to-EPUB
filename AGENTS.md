@@ -8,7 +8,9 @@ Treat extraction as source recovery. Keep every correction reproducible.
 
 1. Read this file and [the tooling workflow](conversion/README.md).
 2. Identify the authoritative edition and source type using the table below.
-3. Read the applicable detailed guides **before** implementing that stage.
+3. Save a small first extraction or draft and run it through packaging.
+   Follow [the prototype workflow](conversion/README.md#prototype-early),
+   then use the detailed guides as you work on the features they cover.
 4. Use the [release gates](#release-gates) on every conversion or rebuild.
    Read [validation details](conversion/guides/validation.md) before release.
 
@@ -78,6 +80,13 @@ Do not substitute another edition or translation merely because it is easier.
 | Cover, metadata, packaging, corrupt archives, reader checks or final review | [Validation](conversion/guides/validation.md) |
 
 ## Required order of work
+
+Start with a small prototype before the full-book stages below. Write the
+first useful material to disk immediately, even if it is raw, incomplete, or
+contains syntax errors. Run the prototype early and use actual output or
+errors to choose the next small edit. Save each increment as you go. Once a
+draft EPUB exists, use it for detailed proofreading and visual review. Keep
+drafts in the working directory and finish the release gates before delivery.
 
 1. **Inspect and inventory.** Determine page count, edition, text reliability,
    layouts and typefaces. Inspect representative and suspicious rendered pages.

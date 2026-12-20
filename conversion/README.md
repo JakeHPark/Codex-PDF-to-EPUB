@@ -24,6 +24,27 @@ or actual proofreading.
 | [guides/mathematics.md](guides/mathematics.md) | Native mathematics, source outlines, failure inventory and visual release checks. |
 | [guides/validation.md](guides/validation.md) | Cover, metadata, container, content, reader and visual verification. |
 
+## Prototype early
+
+After identifying the source and starting `STATUS.md`, save the first useful
+piece of work in `tmp/pdfs/<book>/`. A page of raw extraction, a rough text
+dump, a partial script, or the first few XHTML blocks is enough. Use whatever
+format gets that increment on disk quickly. Temporary syntax errors and rough
+structure are expected in drafts.
+
+Run the smallest useful conversion as soon as you have a representative page
+or section. Package a draft EPUB in the working directory when possible and
+try opening it or exporting it through the intended reader. A failing run is
+useful evidence. Save the output or error, make the next small edit, and run
+again. Extend the path in small saved batches until it covers the full source.
+On a revision, start by running the existing recipe or the part you need to
+change.
+
+Do only the checks needed to choose and run the next step during prototyping.
+Use the first full draft EPUB to verify detailed text, typography, layout,
+navigation and links against the source. Fix findings in the recipe, rebuild,
+and run the final checks on the actual deliverable.
+
 ## Source-specific starting points
 
 **Reliable digital PDF.** Inspect positioned spans and actual visible fonts.
@@ -90,8 +111,9 @@ bound to the final release.
 | Reconstruct | Independent streams → ordered complete blocks, lists, notes and object placements | One accounted role for each retained source fragment; headings and stream boundaries verified. |
 | Correct and style | Complete blocks + reviewed decisions → corrected text and semantic spans | Narrow reproducible changes; OCR-only normalizer used only on OCR-derived prose; real compounds and mixed emphasis preserved. |
 | Assemble | Blocks/assets → XHTML, navigation, note links, metadata and cover | No duplicate headings, remote assets, unresolved markers or stale derived captions/alternative text. |
-| Audit again | Final structure → reviewed text/style/ownership findings | Reapply verified spans after transfers; resolve suspicious outliers and verify negative style boundaries. |
-| Package and validate | EPUB → container/content/link reports and reader export | Checks consume the actual output path, not just working XHTML; all applicable AGENTS release gates pass. |
+| Package a draft | XHTML and assets → draft EPUB and reader preview | The draft gives you an end-to-end result to inspect. Record build errors or incomplete coverage as work in progress. |
+| Verify details and repair | Draft EPUB and reader preview → reviewed text/style/ownership findings | Compare with the source, reapply verified spans after transfers, and resolve suspicious outliers. |
+| Rebuild and validate | Final EPUB → container/content/link reports and reader export | Checks consume the actual output path, not just working XHTML; all applicable AGENTS release gates pass. |
 | Second pass and delivery | Complete packaged reading stream + reader preview + source → separate second-pass QA and final checksum | Mandatory fresh whole-book review after initial conversion/repairs; resolve findings, inspect special repairs, rerun final gates and report material limitations/editorial corrections. |
 
 Keep a machine-readable or human-readable book QA record under its work directory.
