@@ -59,6 +59,13 @@ and run the final checks on the actual deliverable.
 
 ### Why small runs help
 
+**Computational irreducibility.** Some conversion behavior can only be
+determined by running the toolchain on the actual input. Trying to avoid every
+mistake before the first run can lead to endless analysis because rereading and
+planning cannot supply that missing evidence. As soon as a small, reversible
+run can answer the question, run it and save its output or error. Then use what
+happened to decide what to change or investigate next.
+
 - **Narrow the cause of a failure.** If the first build includes extraction,
   reading order, note links, figures and packaging all at once, a missing
   paragraph might come from any stage or from the way two stages pass data.
