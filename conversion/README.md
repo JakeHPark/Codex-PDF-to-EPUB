@@ -55,6 +55,32 @@ separately so a shared omission cannot pass.
 These paths can coexist within one book. Selectable prose may sit beside an
 outlined heading, a scanned plate, mathematical glyphs and a vector table.
 
+## Checkpoint and resume
+
+Create `tmp/pdfs/<book>/STATUS.md` when work starts. Keep it short enough to
+resume from directly. Record the governing source paths or URLs, edition, and
+source revision or checksum when needed to identify the inputs. Update it with
+the current stage, completed page ranges or sections, paths to the latest
+usable artifacts and review decisions, unresolved findings, and the next
+concrete action. Include the command and working directory when a command is
+needed to resume.
+
+Write intermediate artifacts to the work directory before recording completion.
+Keep raw or positioned extraction, reconstructed or corrected text, and
+reader-exported text identifiable as separate stages. Reuse the saved files
+the recipe already produces. Store source-backed corrections and decisions
+in the recipe or its data files as they are made, and link to them from the
+status file. For long extraction, OCR, or review runs, use independently
+resumable batches and save each batch’s usable results before moving on. Keep
+partial writes separate from completed outputs so an interrupted write cannot
+look like a finished batch.
+
+On resume, read `STATUS.md`, confirm the inputs and referenced artifacts, and
+continue from the first incomplete or stale batch, reusing verified results.
+For an older recipe without a status file, reconstruct it from the existing
+artifacts and logs. Keep this mutable handoff separate from the QA evidence
+bound to the final release.
+
 ## Pipeline and evidence handoffs
 
 | Stage | Input → output | Required invariant |

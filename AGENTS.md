@@ -36,6 +36,11 @@ source/visual review still establish correctness.
   triggers review; it does not authorize a global replacement.
 - Put a correction in the builder, never only in the generated EPUB. Keep
   source evidence, reviewed exceptions and regression assertions with the book.
+- Save conversion state to disk as you go. Start `STATUS.md` in the work
+  directory, save the intermediate text, evidence and decisions as each stage
+  or review batch finishes, and record the next action. After an interruption,
+  read that file first and resume from the last verified checkpoint. Follow
+  [the checkpoint workflow](conversion/README.md#checkpoint-and-resume).
 - Validate the final package and a reader-generated export. Text coverage,
   structure, emphasis and image correctness need separate evidence.
 - A reported defect triggers a whole-book search for the same failure class.
