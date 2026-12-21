@@ -19,6 +19,30 @@ class CommonOcrCorrectionsTest(unittest.TestCase):
         self.assertEqual(result, expected)
         self.assertEqual(apply_common_ocr_corrections(result), result)
 
+    def test_fused_ordinals_and_century_compounds(self):
+        source = (
+            "twentyfirst; FIRSTCENTURY; Nineteenthcentury; twentiehtcentury; "
+            "earlytwentyfirstcentury; mid-nineteenthcentury; lateEighteenthCentury; "
+            "TwentyFirstCentury; twenty-firstcentury; TWENTIEHT-CENTURY; "
+            "fortyseventh; sixtysecond-century; 21stcentury."
+        )
+        expected = (
+            "twenty-first; FIRST-CENTURY; Nineteenth-century; twentieth-century; "
+            "early-twenty-first-century; mid-nineteenth-century; late-Eighteenth-Century; "
+            "Twenty-First-Century; twenty-first-century; TWENTIETH-CENTURY; "
+            "forty-seventh; sixty-second-century; 21st-century."
+        )
+        self.assertEqual(apply_common_ocr_corrections(source), expected)
+        self.assertEqual(apply_common_ocr_corrections(expected), expected)
+
+    def test_ordinal_repair_preserves_noun_phrases_and_longer_words(self):
+        source = (
+            "the twenty-first century; in the nineteenth century; first century; "
+            "nineteenth- and twentieth-century books; twentyfirstly; "
+            "xfirstcentury; firstcenturyish; ref_twentyfirst; earlytwentyfirst."
+        )
+        self.assertEqual(apply_common_ocr_corrections(source), source)
+
     def test_nested_opening_gap_repair_preserves_both_quote_levels(self):
         for source, expected in [
             ('“ ‘feudal law’ [which] was imposed.”', '“‘feudal law’ [which] was imposed.”'),

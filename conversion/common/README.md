@@ -204,6 +204,11 @@ otherwise restored `all` can still fail a short-token emphasis filter.
 The standalone `8c` ampersand repair needs source context because that token
 can be meaningful in technical text.
 
+The ordinal repair matches closed English compounds such as `twentyfirst` and
+`nineteenthcentury`, including early/mid/late prefixes and numeric ordinals
+in century forms. It also repairs `twentiehtcentury`. It preserves case and
+leaves separately written ordinal–century phrases alone.
+
 Quotation-cluster rules cover demonstrated impossible OCR forms: duplicated
 curly singles, malformed opening clusters, and a primary double-quote closer
 when its span has no nested single opener. Valid nested quotations are protected.

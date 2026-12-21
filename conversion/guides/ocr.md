@@ -833,6 +833,16 @@ or positioned-word scope when the document's context supports them.
 
 ## Constrained shared token repairs
 
+Apply the shared ordinal rule to English OCR prose. It inserts the missing
+hyphen in fused compound ordinals such as `twentyfirst` and `fortyseventh`,
+and in fused century forms such as `firstcentury`, `nineteenthcentury`,
+`twentiehtcentury`, and `earlytwentyfirstcentury`. It recognizes the explicit
+`twentieht` transposition before `century`, preserves capitalization, and
+handles fused numeric forms such as `21stcentury`. Use complete recognized
+components at word boundaries. Preserve spaced noun phrases such as “the
+nineteenth century,” already-correct compounds, and longer lookalikes.
+Source-verified names and identifiers remain outside prose normalization.
+
 For English OCR-derived prose, the shared layer repairs whole-token
 `iato`/`Iato` to `into`/`Into` and rejoins `a bolitionist`, `a bolitionists`,
 and `a bolitionism` (also with initial `A`). These are narrow defaults with

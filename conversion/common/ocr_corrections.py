@@ -62,6 +62,32 @@ COMMON_TOKEN_REPLACEMENTS = {
     "Iato": "Into",
 }
 
+_ORDINAL_TENS = r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+_ORDINAL_UNITS = r"first|second|third|fourth|fifth|sixth|seventh|eighth|ninth"
+_SIMPLE_ORDINALS = (
+    r"tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|"
+    r"seventeenth|eighteenth|nineteenth|twentieth|twentieht|thirtieth|fortieth|"
+    r"fiftieth|sixtieth|seventieth|eightieth|ninetieth|hundredth"
+)
+_FUSED_CENTURY = re.compile(
+    rf"\b(?:(early|mid|late)-?)?"
+    rf"((?:{_ORDINAL_TENS})-?(?:{_ORDINAL_UNITS})|"
+    rf"{_ORDINAL_UNITS}|{_SIMPLE_ORDINALS}|[0-9]+(?:st|nd|rd|th))"
+    r"-?(century)\b",
+    re.IGNORECASE,
+)
+_FUSED_ORDINAL = re.compile(
+    rf"\b({_ORDINAL_TENS})({_ORDINAL_UNITS})\b",
+    re.IGNORECASE,
+)
+
+
+def _restore_century(match: re.Match[str]) -> str:
+    prefix, ordinal, century = match.groups()
+    if ordinal.lower() == "twentieht":
+        ordinal = ordinal[:-2] + ordinal[-2:][::-1]
+    return "-".join(part for part in (prefix, ordinal, century) if part)
+
 
 def _preserve_initial_case(match: re.Match[str], lower_replacement: str) -> str:
     if match.group(0)[0].isupper():
@@ -75,6 +101,11 @@ def apply_common_ocr_corrections(text: str) -> str:
         text = text.replace(damaged, restored)
     for damaged, restored in COMMON_TOKEN_REPLACEMENTS.items():
         text = re.sub(rf"\b{re.escape(damaged)}\b", restored, text)
+
+    # Restore English ordinal compounds with explicit components. Separate
+    # ordinal + century phrases can be noun phrases, so leave their spaces.
+    text = _FUSED_CENTURY.sub(_restore_century, text)
+    text = _FUSED_ORDINAL.sub(r"\1-\2", text)
 
     # Fused English verb/article after a modal. Keep Bea (a personal name),
     # standalone/foreign `bea`, and longer words intact.
