@@ -249,6 +249,15 @@ for transcription evidence, and audit the remaining unmatched words inside
 recovered passages. A high overall alignment score does not establish complete
 text, correct order, or correct punctuation.
 
+If the original file is unavailable during a revision, check the saved
+provenance and evidence before requesting another copy. A verified page render
+can settle a spelling or reading-order question, while a positioned text dump
+may support alignment. A reduced render may be insufficient for a new
+full-quality crop or a faint glyph. State which evidence supports the repair.
+If a replacement scan arrives, verify its edition and remap printed folios to
+physical pages before diagnosing an apparent gap. Check adjacent columns,
+page turns, and separate note regions before declaring text missing.
+
 ## Cleaning an existing EPUB with numbered remarks or arguments
 
 Treat a found EPUB as a secondary transcription, even when its XHTML is well
@@ -266,6 +275,16 @@ headings. Restore each boundary from the printed text and verify the ordered
 sequence after packaging. Do not manufacture empty sections merely to make the
 number count pass. Keep remark identifiers stable when splitting long content
 files for reader compatibility.
+
+Align prose within each verified number instead of diffing the entire book as
+one stream. Read the complete heading including text after empty anchors or
+spans. Identify the witness's print folios, note calls and diagram transcripts
+before comparing prose. Compare notes and diagram content separately. An
+apparent addition may transcribe a graphic already present in the EPUB.
+Compare introductions and their notes as separate streams too, since editions
+may place identical notes in different locations. Record the remaining
+substantive differences and their disposition, including errors in the witness
+and defensible wording or citation conventions in the supplied edition.
 
 Remove converter-added introductions, endorsements, and credits when requested,
 including their navigation entries and unused associated assets. Preserve the

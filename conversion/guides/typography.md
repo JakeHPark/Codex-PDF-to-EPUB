@@ -118,6 +118,16 @@ independent extraction, native image glyphs and a matching edition before
 choosing Unicode. Preserve unresolved source variants rather than silently
 modernizing scholarly text.
 
+In a reader export, an inline image can appear as an object-replacement
+character (U+FFFC), a generic label such as “image,” or an empty space. Locate
+the XHTML image and inspect its pixels before editing. When it supplies an
+ordinary letter or word, reconstruct the full language-tagged Unicode span,
+including any neighboring lookalike letters drawn from a different alphabet.
+Keep surrounding punctuation and prose at their original boundaries. Search
+for repeated uses of each glyph asset, including in notes, before removing
+unused files or manifest entries. Keep diagrams and spatial notation with
+their source geometry. Check both selectable text and visual rendering.
+
 When regenerating a heading from a chapter label and title, derive its emphasis
 from the retained title region. A text-diff alignment can accidentally transfer
 an italic discarded label into arbitrary letters of the new heading. Likewise,
@@ -911,25 +921,6 @@ spacing while reviewing ambiguous hyphens separately.
 Keep punctuation and spaces separating multiple addresses outside that cleanup;
 two URLs separated by a semicolon must remain distinct text and link targets.
 
-## Letter-spaced display text
-
-Treat letter-spacing in a cover, title, subtitle or display heading as
-positioning evidence, not automatically as text content. Classify each gap
-with its width, position and neighbors: deliberate tracking is normally
-uniform between letters and absent at genuine word boundaries, whereas
-extraction-only tracking creates inconsistent ordinary spaces inside words or
-names. Compare the rendered source and, where available, a matching reference
-edition; do not infer one result from gap heuristics alone.
-
-Recover the complete phrase with its genuine word boundaries. Collapse verified
-extraction-only gaps, and avoid changing an authored phrase or splitting a name
-such as `Anthony King` through global gap normalization. When tracked
-presentation is intentional, prefer a narrow CSS letter-spacing style over
-literal spaces that break words; retain literal spaces only when they represent
-real source spaces or the display is deliberately letter-separated. Audit every
-title page, running head, chapter display and short decorative label in the
-same style family before release.
-
 In English prose, review every space–hyphen–space (` - `) after line joining.
 Replace it with an em dash when it serves as sentence punctuation. By default,
 use an unspaced em dash, including in headings and captions. Check both sides
@@ -957,3 +948,22 @@ ink and surrounding measurements to generate candidates, then verify pixels.
 Protect genuine lumber sizes, years, page numbers and percentages; none of these
 patterns warrants a global replacement. Prefer readable native fractions when
 their structure does not require an image.
+
+## Letter-spaced display text
+
+Treat letter-spacing in a cover, title, subtitle or display heading as
+positioning evidence. Classify each gap by its width, position, and
+neighbors. Deliberate tracking is normally
+regular between neighboring letters. Genuine word spaces still follow lexical
+boundaries and may be wider. Extraction can represent either kind of gap as an
+ordinary space. Verify the distinction on the rendered source and use a
+matching reference edition when available.
+
+Recover the complete phrase with its genuine word boundaries. Collapse verified
+extraction-only gaps, and avoid changing an authored phrase or splitting a name
+such as `Anthony King` through global gap normalization. When tracked
+presentation is intentional, prefer a narrow CSS letter-spacing style over
+literal spaces that break words; retain literal spaces only when they represent
+real source spaces or the display is deliberately letter-separated. Audit every
+title page, running head, chapter display and short decorative label in the
+same style family before release.

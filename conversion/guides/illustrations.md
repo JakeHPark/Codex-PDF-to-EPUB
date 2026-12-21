@@ -133,6 +133,13 @@ to each responsive inline image; do not hotlink assets. Retain enough resolution
 to enlarge dense panels. Document when tables remain images rather than
 searchable, accessible HTML tables.
 
+If an image with essential small text is readable only when enlarged, preserve
+the highest-resolution matching source rendition and offer a link to the local
+full-size asset. For web images, verify that a larger candidate is the same
+panel before using it. Check the inline image, its local enlargement link, and
+the enlarged labels in the reader. Remove website zoom-control text while
+retaining the authored caption and credits.
+
 When a verified semantic table is too wide for comfortable reflow, labelled row
 records can preserve its selectable content. Keep each row key and every
 column/value association explicit; reconcile all cells, including blank or

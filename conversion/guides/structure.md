@@ -602,6 +602,20 @@ across a page boundary, check the lower small-type region for a rule, a font-siz
 change, and continuity with the preceding note. Rejoin the body and the note
 independently, and retain paragraph breaks within the note.
 
+If a bare numeral appears in a sentence or list item, compare its position with
+the adjacent marginal material. A line-joining error can move an age, measure,
+or reference out of a neighboring note even when it looks plausible in the body.
+Restore the numeral to its source owner if its original occurrence is missing.
+Remove only the leaked occurrence if the value is already present there. Check
+both streams and any linked destination in the reader. Preserve legitimate body
+numbers, exercise counts, figure references, and note labels.
+
+Tables, lists, and quotations can belong to a note. Assign the complete object
+and its caption to the note before reordering or moving notes to the back.
+For tables, verify all fields and retain distinctions between a blank cell, an
+explicit dash, and a numerical zero. Test the forward and return links from the
+note's actual location, including editions whose printed numbering restarts.
+
 Chapter-opening pages can carry a symbolic note attached to the title, byline,
 contributor biography or ordinary prose. Inventory asterisks and other symbols
 separately from each chapter’s numeric sequence. Do not disable note-region

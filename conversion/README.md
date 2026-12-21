@@ -146,6 +146,13 @@ For an older recipe without a status file, reconstruct it from the existing
 artifacts and logs. Keep this mutable handoff separate from the QA evidence
 bound to the final release.
 
+At the end of each source-verified repair batch, check whether its cause,
+diagnostic, or validation method applies to other books. Update the existing
+topical rule while the evidence is at hand and link to it from the local
+checkpoint. Follow the [maintenance policy](../AGENTS.md#correction-and-documentation-maintenance)
+to validate, commit, and push the reusable change promptly, even if another
+release gate for the book is still pending.
+
 ## Pipeline and evidence handoffs
 
 | Stage | Input → output | Required invariant |

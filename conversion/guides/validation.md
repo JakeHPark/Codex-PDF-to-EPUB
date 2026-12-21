@@ -113,6 +113,15 @@ because it cannot associate the declared image with the first spine document.
 Preserve one real cover document; do not hide a duplicate-cover defect by
 removing the required cover image or its metadata.
 
+For a cover-only revision, start from the most recent verified EPUB. If the
+delivered file is absent, reproduce it from the checkpoint and compare it with
+the prior release checksum before editing. Prefer replacing the declared image
+in place when its format and layout are compatible. Verify the image recovered
+by the reader's library-cover extractor, inspect its thumbnail, and check the
+first spine page. Compare all unrelated archive payloads and the complete fresh
+reader-text export against the verified baseline. Report any other changes
+needed for cover compatibility.
+
 An EPUB is a ZIP container with strict requirements:
 
 - `mimetype` must be the first member;
@@ -137,6 +146,14 @@ all labels, destinations, hierarchy and order through an independent reader TOC
 parser. For readers needing legacy navigation, generate an NCX from the same
 verified tree, declare its media type and spine association, and compare both
 trees entry for entry. A resolving XHTML link alone cannot pass this check.
+
+When adding EPUB 3 navigation to an older EPUB, derive it from verified
+reading order and labels, using the existing NCX and visible contents as
+evidence. If document paths change, update the manifest, both navigation
+trees, landmarks or legacy guide, and every affected internal link. Compare
+the ordered labels, hierarchy, and target fragments before and after the
+migration. Check all retained documents, including legacy XHTML stored
+under a `.html` extension.
 
 When repairing a corrupt EPUB, preserve a copy before changing the archive.
 A truncated compressed entry may still yield its complete original contents:

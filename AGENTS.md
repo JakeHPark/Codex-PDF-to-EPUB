@@ -198,9 +198,18 @@ user instruction to defer committing or pushing.
 For every reader report, find the defect in the package and source, identify
 its cause, audit that failure class throughout the book, repair the recipe,
 add positive and negative regressions where useful, rebuild, validate and inspect
-the reader result. Update the relevant topical guide when there is a reusable
-lesson. Safe shared repairs require constrained matching and focused tests,
-including valid lookalikes; ambiguous repairs remain book-specific.
+the reader result. Apply the same maintenance step to defects found during your
+own review. As soon as a source-verified finding yields a reusable rule, update
+the relevant topical guide in the same work session. Record the guide section
+in the book's status or QA record so the evidence and the shared rule can be
+found again. Safe shared repairs require constrained matching and focused
+tests, including valid lookalikes; ambiguous repairs remain book-specific.
+
+Commit and push each coherent, checked guide or shared-code update promptly
+when push access is available. A validated documentation fix can ship while
+the book is still being repaired. Book delivery, a future review pass, or
+more examples are unnecessary prerequisites. Keep publication independent
+of book-specific artifacts and follow the push safeguards above.
 
 Keep one authoritative rule per topic. Extend its section rather than appending
 a chronological lesson at the end of this file. Put policy and release gates
