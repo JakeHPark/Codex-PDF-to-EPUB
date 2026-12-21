@@ -61,3 +61,41 @@ I have included the PDF as an [example](https://media.githubusercontent.com/medi
 Many of these corrections may no longer need to be applied explicitly from now on, since they have been incorporated into the instruction set. This EPUB needed some further corrections which I won't bother to document; the point is that a good deal of creative involvement can be necessary. [Here](https://media.githubusercontent.com/media/JakeHPark/Codex-PDF-to-EPUB/refs/heads/examples/The%20Anatomical%20Venus%20-%20Joanna%20Ebenstein.epub) is the resulting EPUB.
 
 I specifically look for high-leverage corrections like this that can be repeated across the book and other similar books. This is the *[Pareto principle](https://en.wikipedia.org/wiki/Pareto_principle)*: 80% of the benefit comes from 20% of the most worthwhile fixes. [Perfection is the enemy of good](https://en.wikipedia.org/wiki/Perfect_is_the_enemy_of_good): at the point of [diminishing functional returns](https://en.wikipedia.org/wiki/Diminishing_returns), *[opportunity cost](https://en.wikipedia.org/wiki/Opportunity_cost)* dictates that we must move on to the next project. This is called *[satisficing](https://en.wikipedia.org/wiki/Satisficing)*: making a choice that suffices to fill the most important requirements so that you can move on with your life. This doesn't mean we abandon our high standards; it simply means we gain more from tackling something else using the lessons we've learned. This is why teachers get their students to move on to the next subject even though their understanding of the current one is mediocre, or why a physical trainer or music teacher might teach you a new exercise even though you're still visibly imperfect on the old one. **Deliver a functional output, then try to do better next time.**
+
+## Uncensored conversion
+
+ChatGPT will refuse to convert certain books with content that it deems sensitive, such as *[The Combat Soldier](global.oup.com/academic/product/the-combat-soldier-9780198843771)* by Anthony King. In such cases I use [OpenUncensored](https://openuncensored.com/) with GLM. The model you choose here is important, as models such as DeepSeek tend to get trapped in infinite loops, and others aren't very effective. Here's a Bash function to run Codex with OpenUncensored:
+
+```bash
+codex-ou() {
+	local -a model_args=(-m glm-5.3-flash-uncensored)
+	local arg
+
+	for arg in "$@"; do
+		case "$arg" in
+		--) break ;;
+		-m | --model | -m?* | --model=*)
+			model_args=()
+			break
+			;;
+		esac
+	done
+
+	codex \
+		-c 'model_provider="openuncensored"' \
+		-c 'model_providers.openuncensored={name="OpenUncensored",base_url="https://api.openuncensored.com/v1",env_key="OU_API_KEY",wire_api="responses"}' \
+		"${model_args[@]}" "$@"
+}
+```
+
+Running `codex-ou` without any arguments defaults to GLM 5.3 Flash Uncensored, which you can override as such:
+
+```bash
+codex-ou -m [MODEL]
+```
+
+It requires `OU_API_KEY` to be set:
+
+```bash
+export OU_API_KEY="ou-..."
+```
