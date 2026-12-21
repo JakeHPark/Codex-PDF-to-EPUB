@@ -64,7 +64,7 @@ I specifically look for high-leverage corrections like this that can be repeated
 
 ## Uncensored conversion
 
-ChatGPT will refuse to convert certain books with content that it deems sensitive, such as *[The Combat Soldier](global.oup.com/academic/product/the-combat-soldier-9780198843771)* by Anthony King. In such cases I use [OpenUncensored](https://openuncensored.com/) with GLM. The model you choose here is important, as models such as DeepSeek tend to get trapped in infinite loops, and others aren't very effective. Here's a Bash function to run Codex with OpenUncensored:
+ChatGPT will refuse to convert certain books with content that it deems sensitive, such as *[The Combat Soldier](https://global.oup.com/academic/product/the-combat-soldier-9780198843771)* by Anthony King. In such cases I use [OpenUncensored](https://openuncensored.com/) with GLM. The model you choose here is important, as models such as DeepSeek tend to get trapped in infinite loops, and others aren't very effective. Here's a Bash function to run Codex with OpenUncensored:
 
 ```bash
 codex-ou() {
