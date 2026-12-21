@@ -43,6 +43,20 @@ class CommonOcrCorrectionsTest(unittest.TestCase):
         )
         self.assertEqual(apply_common_ocr_corrections(source), source)
 
+    def test_false_wrap_hyphens_in_raw_and_joined_prose(self):
+        source = "battle-field; Battle-\n fields; CAMOU-FLAGED; camou‐flages; camou\u00adflaging."
+        expected = "battlefield; Battlefields; CAMOUFLAGED; camouflages; camouflaging."
+        self.assertEqual(apply_common_ocr_corrections(source), expected)
+        self.assertEqual(apply_common_ocr_corrections(expected), expected)
+
+    def test_false_wrap_repair_preserves_real_hyphens_and_boundaries(self):
+        source = (
+            "battle-ready; field-tested; twenty-first-century; full- and part-time; "
+            "battle- and airfields; battle-fieldwork; camou-flag; "
+            "prebattle-field; id_camou-flaged; battle-\n\nfield."
+        )
+        self.assertEqual(apply_common_ocr_corrections(source), source)
+
     def test_nested_opening_gap_repair_preserves_both_quote_levels(self):
         for source, expected in [
             ('“ ‘feudal law’ [which] was imposed.”', '“‘feudal law’ [which] was imposed.”'),

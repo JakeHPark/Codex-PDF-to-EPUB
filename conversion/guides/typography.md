@@ -923,6 +923,14 @@ spacing while reviewing ambiguous hyphens separately.
 Keep punctuation and spaces separating multiple addresses outside that cleanup;
 two URLs separated by a semicolon must remain distinct text and link targets.
 
+After reflow, check for discretionary hyphens left inside ordinary words.
+Compare each source wrap with the complete word in context, even when both
+halves can stand alone, as in `battle-` + `field`. Check the reading stream
+and the Calibre export for joined artifacts such as `battle-field` and
+`camou-flaged`. Store confirmed examples as regression checks beside genuine
+compounds and suspended hyphens. Add only unambiguous forms to the shared
+OCR allowlist; preserve historically intentional spellings in the book recipe.
+
 In English prose, review every space–hyphen–space (` - `) after line joining.
 Replace it with an em dash when it serves as sentence punctuation. By default,
 use an unspaced em dash, including in headings and captions. Check both sides

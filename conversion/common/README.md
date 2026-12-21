@@ -209,6 +209,9 @@ The ordinal repair matches closed English compounds such as `twentyfirst` and
 in century forms. It also repairs `twentiehtcentury`. It preserves case and
 leaves separately written ordinal–century phrases alone.
 
+The false-wrap allowlist joins `battle-field` and `camou-flaged` and their
+ordinary inflections. It handles both raw OCR line wraps and already-joined text.
+
 Quotation-cluster rules cover demonstrated impossible OCR forms: duplicated
 curly singles, malformed opening clusters, and a primary double-quote closer
 when its span has no nested single opener. Valid nested quotations are protected.

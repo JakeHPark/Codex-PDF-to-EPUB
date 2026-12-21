@@ -80,6 +80,10 @@ _FUSED_ORDINAL = re.compile(
     rf"\b({_ORDINAL_TENS})({_ORDINAL_UNITS})\b",
     re.IGNORECASE,
 )
+_FALSE_WRAP_HYPHENS = (
+    (r"battle", r"fields?"),
+    (r"camou", r"flag(?:e[ds]?|ing)"),
+)
 
 
 def _restore_century(match: re.Match[str]) -> str:
@@ -106,6 +110,13 @@ def apply_common_ocr_corrections(text: str) -> str:
     # ordinal + century phrases can be noun phrases, so leave their spaces.
     text = _FUSED_CENTURY.sub(_restore_century, text)
     text = _FUSED_ORDINAL.sub(r"\1-\2", text)
+    # Join verified word breaks on the raw or reflowed stream. A single
+    # wrap can intervene between the hyphen and the word's continuation.
+    for first, rest in _FALSE_WRAP_HYPHENS:
+        text = re.sub(
+            rf"\b({first})[-\u00ad\u2010][ \t]*(?:\r?\n[ \t]*)?({rest})\b",
+            r"\1\2", text, flags=re.IGNORECASE,
+        )
 
     # Fused English verb/article after a modal. Keep Bea (a personal name),
     # standalone/foreign `bea`, and longer words intact.

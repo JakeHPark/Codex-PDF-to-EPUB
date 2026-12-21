@@ -843,6 +843,11 @@ components at word boundaries. Preserve spaced noun phrases such as “the
 nineteenth century,” already-correct compounds, and longer lookalikes.
 Source-verified names and identifiers remain outside prose normalization.
 
+The shared OCR layer also removes verified wrap hyphens from `battle-field`
+and `camou-flaged` and their ordinary inflections, including a surviving
+physical line break. Use the [typography guide](typography.md#line-end-hyphens-and-sentence-dashes)
+to review further candidates before extending the allowlist.
+
 For English OCR-derived prose, the shared layer repairs whole-token
 `iato`/`Iato` to `into`/`Into` and rejoins `a bolitionist`, `a bolitionists`,
 and `a bolitionism` (also with initial `A`). These are narrow defaults with
