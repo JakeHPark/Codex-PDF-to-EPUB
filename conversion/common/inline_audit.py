@@ -21,6 +21,13 @@ def _note(element):
             any(x in element.get(EP, '').split() for x in ['footnote', 'endnote'])) or element.get('role') in {'doc-footnote', 'doc-endnote'}
 
 
+def _backlink(element):
+    """Identify an explicit note return link that is navigation, not prose."""
+    return (local(element) == 'a'
+            and element.get('role') == 'doc-backlink'
+            and 'note-backlink' in element.get('class', '').split())
+
+
 def _blocks(root):
     def visit(element, in_note=False):
         in_note = bool(in_note or _note(element))
@@ -42,6 +49,8 @@ def inline_stream(element):
     out = []
     def visit(node, italic=False, bold=False, noteref=False, top=False):
         tag = local(node)
+        if _backlink(node):
+            return
         if tag in SKIP or tag in {'img', 'br'} or (not top and tag in BLOCKS):
             out.append(('\n', False, False, False))
             return

@@ -3,9 +3,24 @@ import unittest
 from pathlib import Path
 import zipfile
 from conversion.common.package_audit import audit_epub
+from conversion.common.inline_audit import inline_stream
 
 
 class PackageAuditTests(unittest.TestCase):
+    def test_note_backlinks_are_navigation_not_prose(self):
+        markup = ('<li role="doc-endnote">One. Smith 5.<a class="{cls}" '
+                  'role="doc-backlink" href="chapter.xhtml#ref">↩</a></li>')
+        semantic = ''.join(c for c, *_ in inline_stream(
+            self.element(markup.format(cls='note-backlink'))))
+        ordinary = ''.join(c for c, *_ in inline_stream(
+            self.element(markup.format(cls='citation-link'))))
+        self.assertEqual(semantic, 'One. Smith 5.')
+        self.assertEqual(ordinary, 'One. Smith 5.↩')
+
+    def element(self, markup):
+        from xml.etree import ElementTree as E
+        return E.fromstring(markup)
+
     def test_word_boundary_candidates_cross_inline_markup(self):
         cases = [
             ('<p>“integrations”<span>of</span> it.</p>', 'closing quote touches following word'),

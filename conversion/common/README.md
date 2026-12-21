@@ -314,6 +314,8 @@ remain source-review candidates, rather than automatic punctuation repairs.
 It returns per-block fingerprints, all findings and
 an `unreviewed_count`. Fingerprints include the block's complete text and style
 stream, so a changed occurrence invalidates its earlier review. The standalone
+`inline_stream` excludes a semantic `a[role=doc-backlink].note-backlink` return
+glyph, but audits ordinary links and other decorative text as prose. The
 `package_audit.py` CLI requires `--report`, accepts `--phrases` and `--reviewed`
 JSON files, and exits nonzero for unresolved findings. `--inventory` only
 collects candidates; it is not a release pass. This does not replace container,
