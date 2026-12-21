@@ -208,6 +208,16 @@ continuations that cross the same column or page boundary.
 
 PDF line endings are not paragraph endings. Within a paragraph, join wrapped lines with spaces. Across a page boundary, continue the paragraph when the preceding text does not end with terminal punctuation or when the next block clearly begins with a lowercase continuation.
 
+Apply the same evidence test to block quotations: a visual blank line, PDF
+object boundary, fixed-width wrapper or `<p>`/`<br>` artifact does not by
+itself prove an authored paragraph break. Use source indent, blank-line pattern,
+sentence continuity, quotation role and surrounding typography to recover
+paragraphs. Preserve authored paragraph breaks and separate dialogue turns;
+join extraction-only blank lines in one continuing quotation. Retain verse and
+other display lineation separately, and verify each decision against the
+complete source passage, or the matching reference edition when the source is
+damaged.
+
 Common failure:
 
 ```text
@@ -866,6 +876,13 @@ attach characters from whitespace-only PDF lines to nearby text. Sorting those
 spacer characters by horizontal position can insert spaces inside valid words.
 
 ## Print references and navigation leftovers
+
+Include a visible Contents in the reading-stream audit. Retain printed entry
+labels and hierarchy, remove trailing print folios, and make each complete
+label point to its verified destination. Do not abbreviate the label to satisfy
+a navigation tree or leave a stale print-page number beside a working link;
+check both the visible page and reader navigation, and test every link target
+and cleaned label in the final export.
 
 Treat PDF hyperlink rectangles as hints, not semantic link boundaries or proof
 of a correct destination. They can cover unrelated prose, split a word or point

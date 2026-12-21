@@ -192,12 +192,14 @@ The packaged EPUB—not the build directory—is the artifact that must pass.
 
 At minimum, inspect:
 
-- cover and title page;
-- table of contents;
+- cover and title-page typography, including tracked or letter-spaced text;
+- table of contents, including visible entry labels, destinations and removal of print folios;
 - first paragraph of every chapter and part;
 - pages surrounding every source boundary;
 - all footnote sections;
-- block quotations and section breaks;
+- block quotation paragraph structure and section breaks;
+- repaired cross-line joins and their surrounding sentences;
+- figure-list captions and every image-crop edge;
 - bibliography and index samples;
 - any page whose extraction required a special repair.
 

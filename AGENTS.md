@@ -73,9 +73,9 @@ Do not substitute another edition or translation merely because it is easier.
 
 | Feature or observed failure | Consult when working on it |
 | --- | --- |
-| Chapter/part boundaries, paragraphs, dialogue, notes, indexes, print references or keeping a source-page dedication together | [Structure](conversion/guides/structure.md) |
+| Chapter/part boundaries, paragraphs, block quotations, dialogue, notes, indexes, print references or keeping a source-page dedication together | [Structure](conversion/guides/structure.md) |
 | Bullets, numbering, nesting, hanging continuations or lists interrupted by columns/images | [Lists](conversion/guides/lists.md), plus typography for label styles |
-| Italics, bold, small capitals, fragmented styles, quotations, apostrophes, dashes or punctuation spacing | [Typography](conversion/guides/typography.md) |
+| Italics, bold, small capitals, fragmented styles, letter-spaced titles, quotations, apostrophes, dashes or punctuation spacing | [Typography](conversion/guides/typography.md) |
 | Columns, floating figures, tables, exercise plates, musical notation, marginal notes, shaded panels, captions, image crops, spreads, decorative ornaments or drop caps | [Illustrations and layout](conversion/guides/illustrations.md) |
 | Equations, scripts, fractions, stacked coefficients, overlaid operators or equation images | [Mathematics](conversion/guides/mathematics.md), including its failure inventory |
 | Pāli, legacy transliteration fonts, detached accents or other scholarly diacritics | [OCR: transliterations](conversion/guides/ocr.md#pāli-and-other-scholarly-transliterations), plus typography rules |
@@ -142,14 +142,14 @@ invalidate it. See [the workflow](conversion/README.md#release-orchestration).
 | --- | --- |
 | Edition and coverage | Every retained chapter/part/preliminary section and its actual opening accounted for; correct order; documented omissions; no unexplained excluded source text. |
 | Text and structure | Retained source stream reconciled after documented changes; no duplicated headings, running heads, leaked folios or bleed-through; complete paragraphs, lists and notes in verified order. Character counts alone cannot pass this gate. |
-| Textual sanity | Review period-word spacing, fused/split words, false hyphens, digit/letter confusion, unexpected capitals/scripts/symbols, punctuation clusters, unmatched brackets, repetitions and stranded fragments across the whole packaged text. Apply language-aware rules. |
+| Textual sanity | Review cross-line joins, leading/trailing spaces, fused/split words, false hyphens, digit/letter confusion, unexpected capitals/scripts/symbols, punctuation clusters, unmatched brackets, repetitions and stranded fragments across the whole packaged text. Apply language-aware rules. |
 | Whole-book second pass | Separate post-conversion proofreading record covering the complete packaged reading stream, with checks run, source-reviewed decisions, resulting repairs and final reader verification. No unresolved findings or unperformed checks represented as a pass. |
-| Typography | Typographic prose quotes/apostrophes actually applied; measurements and notation classified separately; nested and continued quotations preserved. No unexplained partial-word styling, fragmented titles, short style outliers or style leaks. Test both emphasized and roman boundaries. |
+| Typography | Typographic prose quotes/apostrophes actually applied; measurements and notation classified separately; nested and continued quotations preserved. No unexplained partial-word styling, fragmented titles, extraction-only tracking, short style outliers or style leaks. Test both emphasized and roman boundaries. |
 | Objects and layout | Source inventory reconciled with packaged figures/tables/formulas; every crop edge and association reviewed; captions and derived alternative text agree; no duplicate prose inside assets; native quality and spread relationships verified where applicable. |
 | Notes and links | Expected entries and reference occurrences checked separately, including repeated references; all forward/back/fragment targets resolve; notes remain readable. A count alone cannot prove correct note order or association. |
 | Container and metadata | ZIP integrity; `mimetype` first and uncompressed; XML/XHTML well formed; manifest/spine/navigation/asset references resolve; title, author, language and cover correct; no source filenames, local paths or internal placeholders leaked. |
 | Reader export | Export the **packaged EPUB** with Calibre; verify complete retained blocks and corrected contexts, headings, notes and list values. Check spaces and punctuation as well as alphanumeric coverage. |
-| Visual review | Inspect cover, navigation, all section openings/transitions, note sections and representative quotations/lists/styles; inspect every special repair and applicable image/math cases against the source at usable reader sizes. Text export cannot prove graphical interiors. |
+| Visual review | Inspect cover/title-page typography, navigation and visible contents, all section openings/transitions, note sections, block quotation structure, representative quotations/lists/styles, repaired joins and figure-list captions; inspect every special repair, crop edge and applicable image/math case against the source at usable reader sizes. Text export cannot prove graphical interiors. |
 | Reproducibility and delivery | Repairs and exceptions live in the recipe; regressions pass against final output; QA evidence matches its checksum; deliver the actual rebuilt EPUB and report material limitations or source editorial corrections. |
 
 Use shared detectors from [the helper catalog](conversion/common/README.md),

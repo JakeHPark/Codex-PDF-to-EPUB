@@ -22,6 +22,7 @@ can be satisfied by merely generating a report.
 - [Spacing at quotation and emphasis boundaries](#spacing-at-quotation-and-emphasis-boundaries)
 - [Language-aware punctuation spacing](#language-aware-punctuation-spacing)
 - [Line-end hyphens and sentence dashes](#line-end-hyphens-and-sentence-dashes)
+- [Letter-spaced display text](#letter-spaced-display-text)
 
 ## Recover source emphasis and digital font semantics
 
@@ -872,6 +873,15 @@ broader numeric strings require contextual review.
 
 ## Line-end hyphens and sentence dashes
 
+Before joining lines, preserve and audit both sides of the seam. A retained
+leading or trailing print space can turn `performance` + `are` into
+`performanceare`, while a wrap that loses its separator can fuse other words.
+Inventory complete token pairs, including compounds: `twentieth -century`
+should become `twentieth-century`, not keep a stray interior space. Verify
+suspension spaces, identifiers, URLs and deliberate display spacing as
+reviewed exceptions, and test repaired joins in packaged XHTML and the reader
+export rather than only whitespace-normalized coverage.
+
 Audit multi-part compounds after joining too: `black-and-` + `white` must
 remain `black-and-white`, not `black-andwhite`. A surviving earlier hyphen
 does not make the final wrap hyphen disposable. Review the complete compound
@@ -900,6 +910,25 @@ Within a verified URL/DOI field, recover the continuous address without print
 spacing while reviewing ambiguous hyphens separately.
 Keep punctuation and spaces separating multiple addresses outside that cleanup;
 two URLs separated by a semicolon must remain distinct text and link targets.
+
+## Letter-spaced display text
+
+Treat letter-spacing in a cover, title, subtitle or display heading as
+positioning evidence, not automatically as text content. Classify each gap
+with its width, position and neighbors: deliberate tracking is normally
+uniform between letters and absent at genuine word boundaries, whereas
+extraction-only tracking creates inconsistent ordinary spaces inside words or
+names. Compare the rendered source and, where available, a matching reference
+edition; do not infer one result from gap heuristics alone.
+
+Recover the complete phrase with its genuine word boundaries. Collapse verified
+extraction-only gaps, and avoid changing an authored phrase or splitting a name
+such as `Anthony King` through global gap normalization. When tracked
+presentation is intentional, prefer a narrow CSS letter-spacing style over
+literal spaces that break words; retain literal spaces only when they represent
+real source spaces or the display is deliberately letter-separated. Audit every
+title page, running head, chapter display and short decorative label in the
+same style family before release.
 
 In English prose, review every space–hyphen–space (` - `) after line joining.
 Replace it with an em dash when it serves as sentence punctuation. By default,

@@ -640,13 +640,19 @@ an OCRed `Jig.` or `Sig.` is really a figure label before correcting it. Use the
 book's verified abbreviation and capitalization consistently.
 
 Remove print-only guide headings such as `PREVIOUS`, `OVERLEAF`, and `FOLLOWING`,
-and leading printed-page labels, from converted captions. Preserve the actual
-illustration description and place it with the relevant image. Translate useful
-internal page references into live EPUB links to figures or sections instead of
-leaving nonfunctional page numbers. If descriptions baked into a scan contain
-those labels, recover the descriptions separately before removing the scanned
-caption block. Update left/right-page directions to meaningful plate or panel
-references when the original arrangement no longer exists.
+and leading or trailing printed-page labels, including folios in figure-list
+entries, from converted captions. Preserve the actual illustration description
+and place it with the relevant image. Keep the full label or description,
+including a subcaption and note marker, rather than reducing it to its figure
+number. Make the complete cleaned caption link to its verified figure, even
+when print link runs split the caption, and do not leave a trailing folio.
+Translate useful internal page references into live EPUB links to figures or
+sections instead of leaving nonfunctional page numbers. If descriptions baked
+into a scan contain those labels, recover the descriptions separately before
+removing the scanned caption block. Update left/right-page directions to
+meaningful plate or panel references when the original arrangement no longer
+exists. Reconcile the caption text and alternative text with the same cleaned
+wording, and confirm that no caption prose is duplicated inside the image.
 
 ## Excess margins around extracted illustrations
 
@@ -685,6 +691,15 @@ when it is below the white threshold. Remove the verified interpolation fringe
 as well as the blank strip. Review all edges of all figures when this occurs;
 for stitched artwork, adjust the outside edge or both aligned vertical bounds
 without deleting genuine artwork at the interior seam.
+
+Establish crop ownership independently from source-page geometry. The crop must
+own all artwork, including internal scales, labels and intentional panel
+borders, while excluding exterior captions, titles, body prose, folios and
+neighboring objects retained as text. Use the rendered source or matching
+reference to resolve ambiguous boundaries, then verify every edge—top, bottom,
+left and right—at usable size, including for vector artwork that must be
+rendered before cropping. Record the final ownership decision and inspect the
+crop in the packaged reader output, not only the working image.
 
 ## Typography and line recovery across layout changes
 
