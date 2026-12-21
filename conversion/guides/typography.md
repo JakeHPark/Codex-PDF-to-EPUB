@@ -174,6 +174,8 @@ and expand the actual ligature while retaining its emphasis. Do not promote this
 into joining arbitrary short words or ordinary `fi`/`fl` sequences. Validate the
 complete words and style stream after line joining; a normalizer that expands
 `ﬁ` first can conceal the evidence that the gap came from a single glyph.
+When a normalizer both removes the reviewed gap and expands the ligature,
+remove the gap while the presentation glyph is still visible, then expand it.
 
 Artificial separators can also split a word's final letter or a Roman numeral,
 even when no Unicode ligature survives extraction. Compare the separator's
