@@ -32,8 +32,9 @@ source/visual review still establish correctness.
 - Preserve semantic structure rather than print geometry. Keep physical page
   numbers separate from printed folios and reflowed reader pagination.
 - Preserve authored prefaces, introductions, forewords, acknowledgments and
-  other substantive front matter. Omit generic advertisements, imprint matter
-  and blank leaves unless needed or requested; record omissions individually.
+  other substantive front matter. Omit generic advertisements and blank leaves
+  unless needed or requested. Follow the [publication-details rule](conversion/guides/structure.md#preserve-substantive-front-matter)
+  for optional publisher matter. Record omissions individually.
 - Do not silently rewrite prose. Confirm obvious source typos in context, repair
   them narrowly, record the source location and report editorial corrections.
   Preserve ambiguous wording, dialect, names and intentional notation.
@@ -89,7 +90,11 @@ first useful material to disk immediately, even if it is raw, incomplete, or
 contains syntax errors. Run the prototype early and use actual output or
 errors to choose the next small edit. Save each increment as you go. Once a
 draft EPUB exists, use it for detailed proofreading and visual review. Keep
-drafts in the working directory and finish the release gates before delivery.
+drafts in the working directory. A prototype or draft is an internal checkpoint.
+Continue through the full build, required whole-book review and final validation
+in the same run. Share the EPUB only after the applicable gates pass, unless
+the user explicitly requests a preview. If blocked, save the checkpoint and
+report the specific blocker and remaining work without handing off the draft.
 
 1. **Inspect and inventory.** Determine page count, edition, text reliability,
    layouts and typefaces. Inspect representative and suspicious rendered pages.
@@ -122,6 +127,12 @@ drafts in the working directory and finish the release gates before delivery.
 8. **Run every applicable release gate below on the final artifact.** After any
    change, rerun affected source/style/object checks, rebuild, then rerun package
    validation and reader export. A stale successful report is not evidence.
+
+For a narrow revision to a verified EPUB, review the affected passages and
+prove that the rest of the package is unchanged before reusing earlier review
+evidence. For a new conversion or a substantive rebuild, complete the full
+whole-book review above. Resolve findings that affect the release, then deliver.
+Further polishing passes are optional unless the user requests them.
 
 ## Release gates
 

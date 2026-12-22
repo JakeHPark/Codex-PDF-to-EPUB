@@ -419,8 +419,14 @@ Part-title pages should contain the part heading only. Do not retain OCR from bl
 
 ## Preserve substantive front matter
 
-Do not apply a blanket "remove front matter" rule to a whole book. Omit publisher advertisements, series lists, copyright/imprint pages, and blank
-leaves when they are not part of the reading experience. Preserve authored
+Omit publisher advertisements, series lists and blank leaves when they are
+outside the reading experience. A standalone copyright, imprint, cataloguing
+or Publication Details page is optional. Keep it only when it is easy to
+recover accurately in readable order, or when the source or user's request
+calls for it. If the page is messy and its contents are routine publisher
+matter, omit the page and its navigation entry. Keep the verified edition
+metadata in the package and preserve required credits or substantive material
+separately. Preserve authored
 forewords, prefaces, introductions, prologues, and other substantive opening
 sections, and put them in the book's original reading order before the main
 chapters. Distinguish a standalone introduction in the preliminary pages from

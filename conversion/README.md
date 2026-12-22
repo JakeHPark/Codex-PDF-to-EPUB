@@ -55,7 +55,9 @@ change.
 Do only the checks needed to choose and run the next step during prototyping.
 Use the first full draft EPUB to verify detailed text, typography, layout,
 navigation and links against the source. Fix findings in the recipe, rebuild,
-and run the final checks on the actual deliverable.
+and run the final checks on the actual deliverable before handing it over.
+Keep the draft on disk as a resumable checkpoint. Continue working after the
+draft first opens. Share an interim EPUB only when the user asks to see one.
 
 ### Why small runs help
 
@@ -205,6 +207,12 @@ example filenames and commands. List the authoritative sources and the recipe,
 corrections and validation inputs that must remain unchanged during release.
 Keep existing book-specific validators and add a small adapter for the runner's
 [check report contract](common/README.md#release-runner).
+
+For a narrow correction to an already verified book, compare the rebuilt
+package with the previous release. Recheck changed content, its dependent
+links and navigation, and its reader rendering. Reuse source and visual
+review evidence for byte-identical parts and assets. Run package validation
+and a fresh reader export on the revised EPUB before delivery.
 
 1. Build the EPUB and complete the initial repairs.
 2. Export the packaged EPUB with Calibre and perform the mandatory complete
