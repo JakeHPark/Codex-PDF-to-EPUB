@@ -120,6 +120,13 @@ coordinates or raw bitmap bounds as the printed object. A photograph can be
 placed at full height but visibly clipped into a shorter panel; neighboring-page
 running heads and hidden production slugs can also survive in the text stream.
 Map coordinates between the media box, crop box and rendered image explicitly.
+PDF object bounds and positioned text can use different origins even when both
+tools report identical page dimensions. Translate the object coordinates
+relative to the effective page box, accounting for the vertical origin, and
+check the top and bottom labels of a mixed diagram before batch cropping.
+Inventory repeated page frames as layout furniture. A frame can appear as
+four separate rules or one rectangle path whose bounds enclose the entire
+body. Confirm the frame signature on the source before excluding it.
 Recover the visible panel with its overlaid labels, compare all crop edges, and
 account separately for hidden/off-page text. Do not discard a whole font merely
 because production slugs use it: the same face can carry real diagram labels.
