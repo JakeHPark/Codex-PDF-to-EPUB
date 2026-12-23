@@ -14,6 +14,9 @@ Use Codex to convert PDFs to EPUBs, complete with an instruction set containing 
 
 ## Recommended tools
 
+Use the [conversion workflow](conversion/README.md) for setup, checkpoints and
+validation. [AGENTS.md](AGENTS.md) routes each source type to the relevant guide.
+
 | Install | What it is used for |
 | --- | --- |
 | [Calibre](https://calibre-ebook.com/download) | Open and inspect the EPUB. Its `ebook-convert` command exports the packaged book to text for the final proofreading check. |

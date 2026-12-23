@@ -1,10 +1,5 @@
 # Lists, markers and continuations
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Identify lists before paragraphs](#identify-lists-before-paragraphs)
@@ -197,43 +192,22 @@ print layout places them side by side.
 
 ## Reconstruct complete list sequences around illustrations
 
-For a worked example with a score or diagram, reconcile the standalone label,
-its introduction, any source credit and its numbered panel explanations as
-distinct blocks. Check the printed baselines and the image itself when an
-example number is doubled, missing, or seems to begin the next paragraph.
-Keep positional panel numbers in the graphic and group their separate prose
-explanations into an ordered list, including verified continuation paragraphs.
-If the display label or source credit is recovered as selectable text, inspect
-the new crop for duplicates while preserving labels that are part of the
-diagram or notation. Check the example sequence and the return to prose in
-the reader, including where a label or score falls near a page break.
+Separate a worked example's heading, introduction, source credit, score/diagram
+and numbered prose. Keep positional labels in the graphic and form a semantic
+list from the separate numbered explanations. If the source credit or display
+label becomes selectable text, exclude its duplicate from the crop.
 
-Inventory every expected number for each list, including numbers detached by
-oversized typography or mistaken for punctuation. A printed number may be
-missing entirely from OCR even when the entry's label is present. Recover it
-from the scan, mark the structural boundary before paragraph assembly, and
-verify the complete monotonic sequence. A numbered item with a stray literal
-bullet after its number should have one marker; remove the duplicate glyph only
-within a confirmed numbered list, preserving its text and reviewed inline styles.
+Inventory all source markers, including oversized, missing and punctuation-like
+ones. Recover boundaries before joining text. Check original values,
+continuations, and whether a seemingly restarted list is the same list across a
+page or float. In a confirmed ordered item, replace doubled markers such as
+`1. •` with one semantic marker.
 
-When a figure illustrates a particular step, keep it inside that list item
-and retain following steps in the same list. Finish a list before placing
-unrelated illustrations. When a print spread puts
-an illustration for a later section above the continuation of the current list,
-move it beside that later section's heading or discussion. Keep diagrams for the
-current list together after its final item when that gives the clearest reading
-order. Validate both the list's item membership and the neighboring figure IDs;
-text coverage and figure counts alone cannot establish correct placement.
-
-Flag two adjacent lists separated only by a figure, and ordered lists that
-restart with the next value after one or more paragraphs. Check the printed
-markers and hanging indents before joining them. The figure may belong to the
-next item, illustrate the whole group, or start a new worked example with an
-omitted heading. Use the local instruction and score labels to find its
-owner. Keep matching continuation paragraphs inside their item.
-When an item has continuation blocks, give its opening text a paragraph too.
-A reader may join bare opening text to the first continuation in its text
-export, even when the EPUB visually separates them.
+Place a step's figure within its item, a group figure at its verified group
+boundary, and an unrelated figure beside its own discussion. Resolve ownership
+from the complete step and the source panel or score. Give an item's opening
+text its own paragraph when continuation blocks follow so reader export keeps
+the boundaries. Verify membership, neighbor IDs and the return to prose.
 
 ## List continuity across column changes
 

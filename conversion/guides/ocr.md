@@ -1,10 +1,5 @@
 # OCR scans and damaged transcriptions
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Conservative page extraction](#conservative-page-extraction)
@@ -26,63 +21,18 @@ can be satisfied by merely generating a report.
 
 ## Conservative page extraction
 
-Parse positioned OCR evidence according to its actual format. In Tesseract TSV,
-recognized quotation marks are literal text, not CSV delimiters. Disable CSV
-quote interpretation or use the shared TSV reader, and reconcile physical word
-rows before calculating ownership, crop boundaries or styles. A swallowed row
-can resemble a giant word and hide an otherwise clean page's prose or diagrams.
+Read the full positioned stream. Use the [shared TSV parser](../common/README.md#tesseract_tsvpy)
+so recognized quotes cannot swallow word rows. In hOCR, collect every
+word-bearing line class, including `ocr_caption`, `ocr_header` and
+`ocr_textfloat`; verify their roles independently of their tags.
 
-In hOCR, inventory every word-bearing line container, including `ocr_caption`,
-`ocr_header` and `ocr_textfloat`, rather than selecting only `ocr_line`.
-Recognizers can assign ordinary body lines and genuine captions to these other
-classes. Classify ownership from page geometry and pixels afterwards; an OCR
-class name is not authority to omit text. Reconcile all recognized word rows
-with retained text, headings, graphic interiors and reviewed exclusions.
-
-For each page:
-
-- Remove running heads and isolated printed page numbers.
-- Remove form-feed characters.
-- retain paragraph-separating blank lines;
-- join discretionary hyphens only when the evidence supports it;
-- preserve block quotations and deliberate section breaks;
-- exclude blank divider pages and reverse-side bleed-through.
-
-Treat fixed header/footer coordinate bands as candidates for exclusion. Scan
-drift can place complete prose lines, list items and bibliography entries in
-the same band as running heads. Review the excluded text inventory against
-repeated furniture patterns and page pixels. Recover substantive lines with
-their original coordinates, then recheck paragraph and list continuations.
-
-Do not preserve a line-end hyphen merely because the fragment resembles a
-prefix. `pro-` + `ject`, `pre-` + `cisely`, and `ex-` + `planation` are ordinary
-words split for print. Review the reconstructed whole word and the original
-pair; retain genuine compounds such as `non-Euclidean` or `post-Freudian`.
-Audit the ledger of retained hyphens as well as the removed ones.
-At a print wrap, an existing multiword compound can lose its first meaningful
-hyphen (`might-` + `have-beens` → `mighthave-beens`). Review the complete compound,
-including its remaining hyphens, rather than treating every line-end hyphen as
-discretionary. Search all occurrences of the same compound after a repair.
-Compare partially hyphenated words in the packaged text with other instances
-whose adjacent components match after dropping one hyphen. Also check which
-joins in the ledger created a component of a still-hyphenated word. This catches
-compounds that have no intact occurrence elsewhere, such as `strengthto-weight`.
-Verify candidates at their source line breaks. A join such as `wa-` + `ter-line`
-correctly produces `water-line`.
-
-Printed typography can confuse extractors. Drop caps and letter-spaced small capitals may become forms such as `A p pa R e n t ly`. Verify these against the rendered page and repair them explicitly.
-
-Audit semantic block boundaries for a trailing continuation hyphen followed by
-a lowercase word fragment. A false paragraph or quotation boundary can strand
-the two halves even when ordinary line joining works. Verify the complete
-source block and its style before joining; deliberately suspended compounds
-and authored sentence endings still need individual review.
-
-Stray punctuation beside a print-wrap hyphen can defeat ordinary dehyphenation:
-`price-, less` or `CONSCIOUS- ! NESS` may remain split even after lines join.
-Audit punctuation between the hyphen and following fragment across complete
-blocks, and compare the pixels before repairing the source line. Preserve
-genuine suspended compounds, quoted punctuation and technical notation.
+Keep paragraph evidence while removing form feeds, confirmed print furniture,
+blank dividers and bleed-through. A fixed header/footer band is a review cue:
+scan drift can put a genuine line, bibliography entry or list item there.
+Recover excluded prose with its original coordinates and recheck its joins.
+Use the [line-ending rules](typography.md#line-end-hyphens-and-sentence-dashes)
+for compound and discretionary hyphens and [the ornament rules](illustrations.md#decorative-ornaments-and-drop-caps)
+for decorative initials.
 
 Some PDF text layers also leak invisible font-run delimiters as standalone characters. Confirm them against the page image before removing them. For example, an isolated `*` may be an internal italic-run marker rather than a printed ornament; genuine scene breaks usually have a distinct repeated or centered form that should be retained.
 
@@ -157,18 +107,11 @@ Check which reading the scan supports before transferring it. Pay special
 attention to short headings, where a whole-line substitution can drop a word
 or replace a valid pronoun `I` with `|`, then propagate the error into navigation.
 
-Use OCR language data and spelling dictionaries appropriate to the actual text.
-Preserve grammatical hyphens as well as lexical compounds: French inversions
-such as `a-t-il` and `demande-t-elle` can be damaged inside one OCR token or at
-a physical wrap. Review both cases, including punctuation mistaken for a letter
-or hyphen. Dictionary acceptance of the separate fragments does not prove a
-correct join (`beau coup` versus `beaucoup`). Keep occurrence-level decisions
-and legitimate phrases as controls; do not translate English cleanup rules
-into blanket substitutions in another language.
-When testing a dictionary candidate, remove only the active print-wrap hyphen,
-preserving any other grammatical hyphens: `pas-` + `sait-il` becomes
-`passait-il`, not `passaitil`. A word's final `-il` does not justify keeping
-an unrelated syllabic wrap earlier in that word.
+Use language-appropriate OCR data and dictionaries. A dictionary can accept
+both pieces of a bad join (`beau coup` versus `beaucoup`), and a valid split
+can be meaningful in a different context. Follow the
+[line-join procedure](typography.md#line-end-hyphens-and-sentence-dashes)
+and retain valid lookalikes in review.
 
 Low confidence or disagreement between OCR readings triggers source review. It
 does not authorize converting a prose word into a mathematical image. Recover
@@ -199,28 +142,11 @@ blocks for repairs spanning a physical line break. Verify the resulting complete
 phrase, including duplicate punctuation and appended digits.
 
 
-OCR may mistake an ampersand for the standalone token `8c`. In the verified
-Blake quotation in *Life Is a Miracle*, `..., 8c is productive ...` should read
-`..., & is productive ...`. Apply this only as a whole-token correction and
-confirm it against the rendered source; `8c` can be meaningful in technical
-contexts. The shared correction dictionary records this narrowly bounded token
-repair for future OCR conversions.
-
-Put mechanically safe, cross-book repairs in
-`conversion/common/ocr_corrections.py` and make every OCR-based builder call
-`apply_common_ocr_corrections`. Keep book-specific and ambiguous corrections
-under `tmp/pdfs/<book>/`. Add a focused test for each shared rule, including a
-negative example when the damaged token can occur inside a valid word. Apply
-the shared normalizer after extraction and again after structural line/page
-joining, because dehyphenation can create new fused tokens.
-
-Do not run OCR spelling or quotation repairs on clean digital PDF or HTML
-text merely for consistency. Preserve the source unless the extraction itself
-introduces a demonstrated defect or the source contains a very obvious typo
-under the rule below. Decode saved HTML explicitly as UTF-8 when
-that is its recorded encoding; a fragment without a charset declaration must
-not be left to a parser's legacy-encoding default. Check for mojibake in the
-packaged text as well as in a reader preview.
+Apply the shared normalizer as specified in [AGENTS.md](../../AGENTS.md#required-order-of-work).
+The [normalizer API](../common/README.md#ocr_correctionspy) gives its scope and
+defaults. Review context before applying any book-specific exception. Use the
+[source encoding procedure](sources.md#prefer-a-complete-structured-web-edition-when-available)
+for saved HTML and reserve OCR spelling rules for OCR-derived passages.
 
 ## Correct very obvious typos in the source
 
@@ -319,6 +245,8 @@ Audit citations as a separate corpus after ordinary prose cleanup. Search packag
 
 ## Verify a scan's hidden text layer against the images
 
+### Coverage, caches and corroborating text
+
 Selectable text does not prove complete OCR coverage. A scan may contain clear
 prose, captions, and headings while its hidden text layer contains only a stray
 label—or nothing—on the same page. Inventory words per page and compare sparse
@@ -351,19 +279,16 @@ accounted for. Inspect every candidate: dotted panel borders, footnote rules
 and oversized initials also leave residual ink. Recover confirmed text with
 its coordinates; do not treat agreement between the OCR readings as a pass.
 
-When parsing hOCR, inventory every text-bearing line class, not only
-`ocr_line`. Engines can emit `ocr_header`, `ocr_caption` or `ocr_textfloat`
-for substantive headings, note-group labels and ordinary text. Classify those
-regions by their source role before exclusion; ignoring a class can lose text
-while every retained word still passes coverage checks. Compare segmentation
-modes on hanging notes: one mode may turn the entire number column into a
-vertical nonsense token, while a region-specific uniform-block pass recovers
-the individual labels. Verify the labels and continuations against the scan.
+Compare segmentation modes on hanging notes. A full-page pass can turn the
+number column into a vertical token while a region-specific pass recovers the
+individual labels. Verify labels and continuations against the scan.
 
 Heavy underlining can also make both a hidden text layer and fresh OCR omit
 an entire table category heading while retaining its bullets. Check every
 visible heading and category-to-item association against pixels; recover those
 labels separately, using a reviewed crop when the underline touches the type.
+
+### Layout, false exclusions and duplicate recognition
 
 For multicolumn books, assign lines to column regions using the actual column
 starts on each page, allowing scan drift and hanging list indents. A fixed page
@@ -450,12 +375,6 @@ inside intact words; do not copy them all into cleaner OCR. Require corroborated
 word boundaries, retain the replaced span, and check both lost words and newly
 split words in the packaged text.
 
-When reading hOCR, inventory all line-bearing classes, including `ocr_header`,
-`ocr_textfloat`, and `ocr_caption`, as well as `ocr_line`. These labels describe
-the recognizer's guesses, not verified source roles: an ordinary note opening
-can be labelled as a float. Recover those rows before classifying headings,
-furniture, captions and prose against the source regions.
-
 Use a dictionary only to prioritize suspicious tokens, never to auto-correct
 names, acronyms or technical vocabulary. Supplement it with context, matched
 bracket checks, dates containing letters, and fused pronoun forms. The shared
@@ -538,24 +457,10 @@ Keep verse, headings, lists and genuine quotations outside this joining rule.
 
 ## Sentence dashes represented by ordinary hyphens
 
-Review isolated hyphen tokens inside otherwise continuous prose, particularly
-at line edges or beside annotations. A small scan/annotation mark can become
-a false dash. Check the pixels before deleting it or expanding it to an em dash;
-preserve genuine sentence dashes, minus signs and suspended compounds.
-
-OCR may reduce sentence dashes to ASCII hyphens, and the source itself may use
-ordinary hyphens for sentence punctuation. Do not replace all hyphens globally. Inventory hyphenated
-tokens with their surrounding clauses, distinguishing lexical compounds,
-numeric ranges, suspended compounds (`lower-middle- and middle-class`),
-discretionary word breaks, and clause punctuation. Recover line-wrapped words
-before deciding what the remaining hyphen means. Preserve compounds within a
-longer construction: `parent-lover-friend-the` may contain two lexical hyphens
-and one sentence dash. Compound recognition must work at each edge, rather than
-classifying the entire token uniformly. Keep source-specific reviewed decisions
-in the builder or a correction file, and audit both the converted dashes and the
-hyphens retained. An unknown compound is a review candidate, not a safe general
-rule for automatic replacement. Test genuine compounds, suspended compounds,
-names, year/page ranges, and sentence dashes in the packaged reader export.
+Use the shared [hyphen and dash procedure](typography.md#line-end-hyphens-and-sentence-dashes).
+In scans, inspect isolated marks beside annotations and at line edges against the
+pixels. Classify the punctuation at each edge of a mixed compound such as
+`parent-lover-friend-the`.
 
 ## Suspicious symbols and punctuation
 

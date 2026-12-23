@@ -42,101 +42,36 @@ and the [shared helper dependencies](common/README.md#dependencies-and-tests).
 
 ## Prototype early
 
-Stop the initial reading as soon as you can name the source you will sample,
-the page or section, and the first reversible command or edit. Record that
-next action in `STATUS.md` and execute it. If the edition is uncertain, record
-the assumption and sample a likely source while the choice remains provisional.
+Once you can name a likely source, a representative region and a reversible step,
+write and run it. Record a provisional edition choice in `STATUS.md`. Save raw
+extraction, partial text or executable scaffolding immediately. Draft output can be
+incomplete or fail. Use its output or error to choose the next small increment.
+On revisions, start by running the existing recipe or its affected step.
 
-Consult a guide when a current step raises a specific question that could
-change what you do next. If a reread produces another checklist, take the
-first executable item and save its result or error before expanding the plan.
-Leave questions about later stages in `STATUS.md` until the workflow reaches
-them. For example, a two-column page can be extracted and the raw output saved
-before you decide how to order captions or link notes.
-
-After identifying the source and starting `STATUS.md`, save the first useful
-piece of work in `tmp/pdfs/<book>/`. A page of raw extraction, a rough text
-dump, a partial script, or the first few XHTML blocks is enough. Use whatever
-format gets that increment on disk quickly. Temporary syntax errors and rough
-structure are expected in drafts.
-
-Run the smallest useful conversion as soon as you have a representative page
-or section. Package a draft EPUB in the working directory when possible and
-try opening it or exporting it through the intended reader. A failing run is
-useful evidence. Save the output or error, make the next small edit, and run
-again. Extend the path in small saved batches until it covers the full source.
-On a revision, start by running the existing recipe or the part you need to
-change.
-
-Do only the checks needed to choose and run the next step during prototyping.
-Use the first full draft EPUB to verify detailed text, typography, layout,
-navigation and links against the source. Fix findings in the recipe, rebuild,
-and run the final checks on the actual deliverable before handing it over.
-Keep the draft on disk as a resumable checkpoint. Continue working after the
-draft first opens. Share an interim EPUB only when the user asks to see one.
+If rereading produces another checklist, do the first executable item and save
+its result. Return to a guide when the source or a run raises a specific question.
+Build a full draft as soon as possible, then verify details in the packaged book
+and its reader output. Follow the [delivery policy](../AGENTS.md#required-order-of-work).
 
 ### Why small runs help
 
-**Computational irreducibility.** Some conversion behavior can only be
-determined by running the toolchain on the actual input. Trying to avoid every
-mistake before the first run can lead to endless analysis because rereading and
-planning cannot supply that missing evidence. As soon as a small, reversible
-run can answer the question, run it and save its output or error. Then use what
-happened to decide what to change or investigate next.
-
-- **Narrow the cause of a failure.** If the first build includes extraction,
-  reading order, note links, figures and packaging all at once, a missing
-  paragraph might come from any stage or from the way two stages pass data.
-  Once a representative page exports correctly, add one feature and rerun the
-  same sample. If adding captions makes text disappear, start with the caption
-  changes and how they interact with the working reading order.
-- **Discover constraints by running the conversion.** Some behavior only
-  becomes visible in the actual toolchain. A caption and the following
-  paragraph can look separate in XHTML but run together in the Calibre text
-  export. A small build exposes that boundary problem while the example is
-  easy to inspect.
-- **Test assumptions before later work depends on them.** If the first
-  reading-order pass mixes two columns, later paragraph joins, emphasis spans,
-  and note links can all attach to the wrong text. Check a representative
-  two-column page before applying those later stages to every chapter. This
-  is the same reason to pressure-test pipework before closing the wall.
-- **Keep intermediate products that can be inspected and reused.** Positioned
-  extraction is useful for finding where a line came from. Reconstructed text
-  can be proofread on its own. A draft EPUB shows what a reader actually gets.
-  Seeing those artifacts can reveal that a proposed cleanup is unnecessary,
-  that a small-looking defect affects the whole book, or that the source
-  supports an option you hadn't considered.
+**Computational irreducibility.** Some defects and constraints appear only when
+the actual input runs through the toolchain. Planning for zero errors before the
+first run can therefore stall indefinitely. Add one component to a working sample
+at a time to narrow failures to the new component or its interface. Test early
+assumptions before downstream steps depend on them, like pressure-testing pipes
+before closing the wall. Save intermediate products for their own value.
+Positioned extraction locates missing text, reconstructed blocks support
+proofreading, and a draft EPUB can expose a reader dropping a caption boundary.
+Each can reveal constraints or opportunities that the initial plan missed.
 
 ## Source-specific starting points
 
-**Reliable digital PDF.** Inspect positioned spans and actual visible fonts.
-Use embedded character/glyph evidence before OCR; `digital_pdf.py` can expose
-special glyph semantics missed by size/baseline heuristics. Recover reading
-order, notes and objects from geometry. Compare text and emphasis independently,
-then inspect visible controls. Do not apply OCR spelling replacements to clean
-text just because a shared normalizer exists.
-
-**Scanned PDF.** Treat the hidden text layer as an imperfect transcription.
-Inventory all pages and compare sparse or suspicious regions with rendered
-images and independent OCR. Preserve word/line coordinates; recover missing
-regions without replacing reliable text wholesale. Recover weight and slant
-independently using calibrated pixel evidence where font metadata is absent.
-Deskew text regions when necessary, preserving original illustration pixels.
-
-**HTML or existing EPUB.** Verify complete coverage and edition first. Recover
-semantic blocks, authored content and local assets while removing site or
-converter material as appropriate. Inspect malformed loose text, auxiliary
-spine items, inherited physical-page CSS and meaningful versus print-only
-`br` elements. Avoid OCR spelling cleanup on clean structured text.
-
-**Authority plus secondary transcription.** Inventory both and align passages
-rather than relying on page numbers. Use the transcription to help recover
-structure or obscured text only where the governing source supports it. Record
-source-backed differences and unresolved readings. Check authority coverage
-separately so a shared omission cannot pass.
-
-These paths can coexist within one book. Selectable prose may sit beside an
-outlined heading, a scanned plate, mathematical glyphs and a vector table.
+Use the [source classification table](../AGENTS.md#choose-the-source-workflow).
+Choose the route for the **region** you are recovering. One PDF can contain
+native characters, outlined headings, scanned plates and vector diagrams.
+Identify each region before applying its extraction method. For useful shared
+implementations, see the [helper catalog](common/README.md#extraction-geometry-and-reading-order).
 
 ## Checkpoint and resume
 
@@ -173,25 +108,13 @@ release gate for the book is still pending.
 
 ## Pipeline and evidence handoffs
 
-| Stage | Input → output | Required invariant |
-| --- | --- | --- |
-| Inspect | Original files → source/edition inventory and layout map | Physical page mapping verified; substantive content and deliberate omissions identified. |
-| Recover | Source regions → positioned text, font/pixel evidence and original assets | Keep immutable source coordinates and provenance; do not infer completeness solely from selectable text. |
-| Reconstruct | Independent streams → ordered complete blocks, lists, notes and object placements | One accounted role for each retained source fragment; headings and stream boundaries verified. |
-| Correct and style | Complete blocks + reviewed decisions → corrected text and semantic spans | Narrow reproducible changes; OCR-only normalizer used only on OCR-derived prose; real compounds and mixed emphasis preserved. |
-| Assemble | Blocks/assets → XHTML, navigation, note links, metadata and cover | No duplicate headings, remote assets, unresolved markers or stale derived captions/alternative text. |
-| Package a draft | XHTML and assets → draft EPUB and reader preview | The draft gives you an end-to-end result to inspect. Record build errors or incomplete coverage as work in progress. |
-| Verify details and repair | Draft EPUB and reader preview → reviewed text/style/ownership findings | Compare with the source, reapply verified spans after transfers, and resolve suspicious outliers. |
-| Rebuild and validate | Final EPUB → container/content/link reports and reader export | Checks consume the actual output path, not just working XHTML; all applicable AGENTS release gates pass. |
-| Second pass and delivery | Complete packaged reading stream + reader preview + source → separate second-pass QA and final checksum | Mandatory fresh whole-book review after initial conversion/repairs; resolve findings, inspect special repairs, rerun final gates and report material limitations/editorial corrections. |
+Keep the inputs and outputs of each stage inspectable. Preserve the raw source
+coordinates and the mapping from each recovered block or asset to its source.
+Briefly record the edition, retained section/object inventories, correction
+locations, review decisions, exceptions, commands and release checksum in the
+book's QA record. Reuse any suitable existing schema.
 
-Keep a machine-readable or human-readable book QA record under its work directory.
-Include the source edition, retained section/object inventories, correction
-locations, check commands/results, reviewed exceptions, visual evidence, output
-path and checksum. Existing books use different filenames and schemas; reuse a
-suitable one rather than imposing an incompatible new format.
-
-Run the shared packaged-text/style audit after assembly. For example:
+Run the shared packaged audit against the assembled EPUB:
 
 ```sh
 python3 conversion/common/package_audit.py "output/epub/Title - Author.epub" \
@@ -200,19 +123,13 @@ python3 conversion/common/package_audit.py "output/epub/Title - Author.epub" \
   --reviewed tmp/pdfs/book/reviewed-release-audits.json
 ```
 
-For an initial inventory, omit the optional phrase/review files or add
-`--inventory`; resolve defects and record source-supported exceptions before
-running the release gate without that flag. Review records are JSON objects
-with a `key` from the finding and a source location/reason. Phrase files contain
-source-verified strings or objects with a `text` field. New or changed findings
-must stop release. This audit supplements the independent source, container,
-link, reader and visual checks; it does not replace them.
+Use `--inventory` for candidate collection only. The [audit API](common/README.md#inline_auditpy)
+defines phrase and review records and how they bind individual findings. Resolve
+new or changed findings before release.
 
-On rebuild, follow dependencies. A crop change can change text ownership; a
-paragraph transfer can invalidate formatting; caption repairs can invalidate
-alternative text; punctuation changes can invalidate note matching and reader
-regressions. Regenerate affected evidence before final package/reader checks.
-Never carry forward a successful report tied to an earlier output checksum.
+When a stage changes, follow its dependencies. A crop can change caption
+ownership, a paragraph transfer can invalidate emphasis, and a citation repair
+can change note links. Regenerate affected evidence and check the final package.
 
 ## Release orchestration
 
@@ -310,14 +227,9 @@ No classifier threshold is a universal justification to italicize a word.
 
 ## Verification commands and scope
 
-Run shared tests when changing a helper or verifying its documented usage:
-
-```sh
-python3 -m unittest discover -s conversion/common -p 'test_*.py'
-```
-
-Run from the repository root with the dependencies in the helper catalog. This
-checks shared code; **it does not validate any book**.
+Use the [shared test command](common/README.md#dependencies-and-tests) when
+changing a helper or verifying its documented usage. Run book-specific
+validators to establish evidence for the book itself.
 
 Each recipe must also run its own builder and validator, followed by a reader
 export and complete-block/format checks. The generic reader step is:
@@ -332,8 +244,6 @@ A text export cannot validate photographs, outlined equations or crop edges.
 
 ## Adding reusable methods
 
-Promote only source-independent algorithms with a clear input/output contract,
-conservative behavior and focused positive/negative tests. Document the actual
-API and its limits in `common/README.md`. Put the general decision method in the
-appropriate guide. Keep source-specific thresholds, names, crops, exact repairs,
-fixtures and build/QA products in `tmp/pdfs/<book>/`.
+Follow the [maintenance policy](../AGENTS.md#correction-and-documentation-maintenance)
+when a repair reveals a reusable method. The [helper catalog](common/README.md#extending-a-helper)
+defines what to document when adding or changing a shared API.

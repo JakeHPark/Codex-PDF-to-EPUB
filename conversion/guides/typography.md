@@ -1,13 +1,12 @@
 # Emphasis, quotations and punctuation
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Recover source emphasis and digital font semantics](#recover-source-emphasis-and-digital-font-semantics)
+  - [Font and glyph evidence](#font-and-glyph-evidence)
+  - [Incorrect encodings and normalization](#incorrect-encodings-and-normalization)
+  - [Spaces in positioned text](#spaces-in-positioned-text)
+  - [Scan-based emphasis recovery](#scan-based-emphasis-recovery)
 - [Verify the rendering of non-Latin scripts](#verify-the-rendering-of-non-latin-scripts)
 - [Recover bold from scans](#recover-bold-from-scans)
 - [Symbol-aware comparison and style recovery](#symbol-aware-comparison-and-style-recovery)
@@ -25,6 +24,8 @@ can be satisfied by merely generating a report.
 - [Letter-spaced display text](#letter-spaced-display-text)
 
 ## Recover source emphasis and digital font semantics
+
+### Font and glyph evidence
 
 In music instruction, audit standalone dynamics such as *f*, *ff*, *p* and
 *pp* in prose even if the extraction shows no style change. Match their use
@@ -76,6 +77,8 @@ examples, and constrain each substitution to that font. Preserve ordinary
 letters in prose and citations, and review symbol-specific roman/italic faces
 independently of the surrounding slash delimiters.
 
+### Incorrect encodings and normalization
+
 A PDF's ToUnicode map can incorrectly turn printed capitals into lowercase,
 including ordinary caption openings and credited names. Compare suspicious
 case with the actual font encoding and embedded glyph identities, then verify
@@ -106,6 +109,8 @@ before computing text offsets; keep their omission evidence separately. An
 empty element shifts array indexes just as an unexpanded multi-character glyph
 does. Assert that concatenating the mapped characters exactly reproduces each
 normalized block before assigning styles, scripts, links or note references.
+
+### Image glyphs and display lettering
 
 Older electronic transcriptions can mix native letters with tiny images for
 accented Greek, fractions or logical negation. Inventory visible image placements
@@ -146,6 +151,8 @@ for superscripts; reconcile numeric references with the complete notes sequence
 and validate every forward and return link. Not every font exposes these names:
 absence of a recognized glyph suffix is not proof of absent formatting.
 
+### Encoded slant and font-resource distinctions
+
 A digitally typeset PDF can synthesize italics by shearing its text matrix while
 using the same roman font for both styles. Inventory text transforms as well as
 font names; recover the slant from the glyph transform or quadrilateral and
@@ -165,6 +172,8 @@ evidence and inspect contradictions. Keep punctuation and digits independent:
 an italic citation suffix does not make its year or page range italic. A tiny
 reference extracted as a separate row must be attached to its verified heading
 or prose baseline; omit reference numbers from navigation labels.
+
+### Spaces in positioned text
 
 A reliable digital PDF can also insert extraction-only spaces immediately after
 an encoded ligature, producing `ﬁ rst`, `ofﬁ ce` or `conﬂ ict`. Inspect the printed
@@ -198,6 +207,8 @@ do not discard them and infer every separator from bounding-box gaps. Slanted
 text and tight justification can leave little or no geometric gap despite a
 real encoded space. Reconcile both explicit spaces and reviewed geometric
 insertions, and check full sentences with punctuation and spacing intact.
+
+### Visual marks, accent placement and scripts
 
 Small raster or vector rules can carry text semantics: a repeated-author dash,
 a deliberately obscured word, or an underscore in a URL. Recover these from their
@@ -243,6 +254,8 @@ italic variable indices and raised ordinal suffixes inside italic book titles.
 Compare the full source emphasis stream after script reconstruction, and check
 roman indices as negative controls rather than italicizing all scripts.
 
+### Style evidence across blocks
+
 Retain line coordinates until paragraphs and quotations have been reconstructed.
 A single indented first line usually begins an ordinary paragraph; a sustained
 inset across consecutive lines denotes a block quotation or list. Determine
@@ -265,6 +278,8 @@ character stream with the packaged output, allowing only the explicitly
 documented whitespace/dehyphenation transformations. Inspect all unusually
 short paragraphs and any paragraph ending with a hyphen. Exact character
 coverage does not prove correct paragraph grouping, so retain both checks.
+
+### Scan-based emphasis recovery
 
 Plain OCR normally discards italics, boldface, small capitals, and other inline styles. First inspect whether the PDF text layer, hOCR, or ABBYY XML contains reliable style metadata. If it does, convert those spans into semantic EPUB markup such as `<em>` and `<strong>`. If the available OCR assigns generic or meaningless fonts, do not infer formatting globally from capitalization or vocabulary.
 
@@ -321,6 +336,8 @@ boundaries and verify that author and publisher styling remains source-faithful.
 After application, require complete evidence-page coverage, high weighted token alignment, no leaked private-use markers, semantic `<em>` markup in packaged XHTML, and reader-rendered spot checks covering isolated emphasis, multiword titles, long italic passages, notes, and nearby roman controls. Running heads may be detected in the page image, but they should remain unmatched because the builder removes them before formatting alignment.
 
 Marginal section numbers and ornamental boxes may be inserted into the first prose line by OCR. Remove them using a layout-specific pattern that requires the ornamental delimiter; do not delete ordinary Roman numerals appearing in prose.
+
+### Small capitals, scientific notation and note markers
 
 For source small-cap lettering, check actual reader support rather than only
 retaining `font-variant: small-caps`. Some readers display the underlying
@@ -511,6 +528,8 @@ continuous span on both sides, and retain reviewed span boundaries. OCR repair
 and dehyphenation can also split formatting inside one word; check the rebuilt
 word as a unit. Preserve real italic words inside bold prose and deliberate
 changes of style. Do not flatten whole mixed paragraphs to a majority style.
+
+### Whole-book inventory and roman controls
 
 When false emphasis recurs, inventory every packaged italic span in body and
 notes for source review; a shortlist of frequently misclassified words is not
@@ -825,21 +844,10 @@ mark, or insert spaces around apostrophes and closing quotation marks. Test
 positive examples across emphasis boundaries and negative notation examples,
 then validate the packaged XHTML and reader-exported text.
 
-When an apparent ellipsis has more than four dots, first check whether two
-source paragraphs were accidentally joined: an ending omission and a new
-paragraph's opening omission must not become one run. Recover quotation
-paragraph gaps using their own line spacing, rather than the larger body-font
-threshold. Normalize verified omission marks consistently while preserving the
-distinction between three omission dots and a sentence full stop followed by
-three omission dots; keep any following note reference linked.
-
-When a punctuation audit finds definite defects, review the source and repair
-them before release. Missing ellipses and closing quotation marks can coexist
-with false paragraph breaks, including quotations interrupted by inline
-pictures. Rejoin only source-confirmed continuations and preserve the pictures
-at their semantic position. Record each exact repair and any obvious source
-typo separately; do not dismiss all findings as ambiguous or balance every
-quotation globally merely to clear the audit.
+For suspicious dot runs, check [the ellipsis and quotation procedure](#repeated-quotation-marks)
+and the surrounding paragraph boundaries before changing punctuation. If an
+inline picture interrupts a quotation, verify its reading position before
+rejoining the text on either side.
 
 ## Language-aware punctuation spacing
 
@@ -894,9 +902,18 @@ suspension spaces, identifiers, URLs and deliberate display spacing as
 reviewed exceptions, and test repaired joins in packaged XHTML and the reader
 export rather than only whitespace-normalized coverage.
 
+Inspect full token pairs before and after reflow, including punctuation and
+markup between the fragments. False block boundaries can strand an ordinary
+lowercase continuation. A scan may insert punctuation into a split word
+(`price-, less`, `CONSCIOUS- ! NESS`). Verify both ends before removing anything.
+Keep language-specific grammatical hyphens, as when `pas-` + `sait-il` becomes
+`passait-il`.
+
 Audit multi-part compounds after joining too: `black-and-` + `white` must
 remain `black-and-white`, not `black-andwhite`. A surviving earlier hyphen
-does not make the final wrap hyphen disposable. Review the complete compound
+does not make the final wrap hyphen disposable. Check for residual forms such
+as `mighthave-beens` or `strengthto-weight` even when no intact occurrence
+exists elsewhere. Review the complete compound
 against the source; do not preserve every wrap inside a hyphenated expression,
 since `sex-as-commod-` + `ity` still requires `sex-as-commodity`. The shared OCR
 normalizer repairs the demonstrated whole token `black-andwhite`; digital

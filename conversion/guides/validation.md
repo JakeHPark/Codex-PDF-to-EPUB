@@ -1,79 +1,42 @@
 # Packaging and release validation
 
-## Mandatory whole-book second pass
-
-After the initial complete conversion and correction cycle, perform a fresh
-proofreading pass over the entire packaged reading stream before delivery.
-Include front matter, every chapter, lists, captions, quotations and notes.
-This is separate from the first extraction audit and must not depend on a user
-finding an error. Record its scope, actual checks, reviewed findings, repairs,
-exceptions and final artifact checksum in a distinct QA entry.
-
-For OCR, review suspicious words and glyphs in context as well as punctuation;
-a valid-looking word or high OCR confidence does not prove the reading. Use
-lexical comparisons as candidate generators, preserving names, dialect, archaic
-spellings and foreign-language passages unless source evidence supports repair.
-Compare the packaged prose with positioned source and independent OCR around
-matching words on both sides of a disagreement. Include replacements where
-both readings are dictionary words, as well as missing short tokens, numbers,
-and signs. Ignore disagreements between different columns after checking their
-ownership. Resolve the remaining candidates from the rendered source, since
-two OCR passes can make the same mistake.
-Recheck cross-page sentences and prose/inset/list boundaries. Examine complete
-emphasis expressions and their roman neighbors: correct italic variables can
-still coexist with falsely italicized prose. Refresh the packaged shared audit,
-resolve every finding, and source-check new candidates beyond the original
-repairs. An unchanged list of first-pass findings is not a second pass.
-
-Review the packaged spine in reading order and keep a section-by-section log.
-Read across adjoining blocks and across captions, lists, and note boundaries.
-This is where a missing note name, an intact caption inside a fluent sentence,
-or a numbered display fused across columns can survive vocabulary and link
-checks. Check the corresponding source region and the complete surrounding
-instruction.
-
-For reading-stream inventories, account for the directly owned text of a list item
-before its nested figure, list, or continuation paragraph. Omitting the whole
-parent makes an intact instruction look missing and leaves its text outside
-the audit. Count nested blocks separately to avoid duplicated prose.
-
-In illustrated books, also compare short prose fragments and
-apparent headings near artwork with the source. A staff glyph can be prose,
-and a styled heading can be mistaken for an illustration.
-
-After second-pass corrections, rebuild and run the final package/reader gates;
-inspect all special repairs in that output. Recheck affected classes throughout
-the book when later changes invalidate them. Do not claim a literal word-by-word
-manual proofread if the performed pass combined automated detection with focused
-source review; state the actual scope and remaining source limitations.
-
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
+- [Mandatory whole-book second pass](#mandatory-whole-book-second-pass)
 - [Release orchestration and evidence freshness](#release-orchestration-and-evidence-freshness)
 - [Cover, metadata and EPUB container](#cover-metadata-and-epub-container)
 - [Container, structural and reader checks](#container-structural-and-reader-checks)
 - [Visual review coverage](#visual-review-coverage)
 - [Keep source filenames out of EPUB metadata](#keep-source-filenames-out-of-epub-metadata)
 
+## Mandatory whole-book second pass
+
+Review the complete packaged spine in reading order after the initial build and
+repair cycle. Include front matter, chapters, captions, quotations, notes and lists.
+Log the sections examined and the checks, source decisions, repairs, exceptions
+and final artifact checksum in a separate QA entry.
+
+Review **boundaries and content together**. Read across neighboring blocks and
+check section openings, cross-page sentences, note starts, list continuations,
+captions and artwork-adjacent fragments. A missing note name or a caption embedded
+in fluent prose can survive vocabulary and link checks. In a reading-stream
+inventory, count the directly owned text of a parent list item independently
+of its nested figure, list and continuation blocks.
+
+Apply the relevant [OCR disagreement review](ocr.md#audit-disagreements-that-resemble-valid-words-or-symbols)
+and [emphasis review](typography.md#second-pass-for-fragmented-emphasis).
+Review styled spans and their roman neighbors. Regenerate the packaged audit and
+resolve every finding. Include new source checks beyond the first repair list.
+
+After repairs, rebuild, inspect the changed contexts and run the final gates.
+Recheck affected failure classes if later changes invalidate them. Describe the
+actual review method and any source limitations in QA.
+
 ## Release orchestration and evidence freshness
 
-Use [the release workflow](../README.md#release-orchestration) to enforce common
-checks and the book's own validators. The runner requires separate second-pass
-and visual-review records; it does not perform those reviews or make a generic
-container check stand in for source fidelity. Record scope, source decisions,
-remaining limitations and hashes of the actual evidence examined. Pending
-checks and unresolved findings must fail.
-
-The final receipt binds the EPUB and evidence, including the reader export.
-Verify it immediately before delivery. After repairs, regenerate affected
-evidence, inspect the rebuilt result and rerun release; changing a checksum in
-an old review is not a new review. See the [API and schema](../common/README.md#release-runner)
-for adapter requirements and the deliberately limited meaning of a runner pass.
+Follow the [release workflow](../README.md#release-orchestration) for command
+order, review records and evidence freshness. The [runner API](../common/README.md#release-runner)
+defines what its receipt proves. Use this guide to decide what to review.
 
 ## Cover, metadata and EPUB container
 
@@ -122,21 +85,16 @@ first spine page. Compare all unrelated archive payloads and the complete fresh
 reader-text export against the verified baseline. Report any other changes
 needed for cover compatibility.
 
-An EPUB is a ZIP container with strict requirements:
-
-- `mimetype` must be the first member;
-- `mimetype` must be stored without compression;
-- `META-INF/container.xml` must point to the package document;
-- every manifest and spine reference must resolve;
-- XHTML and XML must be well formed;
-- navigation entries must match real sections;
-- metadata, language, cover, and reading order must be present.
+Verify the ZIP and package structure using the container checks below.
 
 ## Container, structural and reader checks
 
 ### Container validation
 
-Verify ZIP integrity, member order, compression rules, manifest references, spine references, XML parsing, and navigation targets.
+Check ZIP integrity and require `mimetype` to be the first member, stored
+uncompressed. Verify that `META-INF/container.xml` locates the OPF, manifest and
+spine references resolve, XHTML and XML parse, and the metadata declares the
+language and cover. Reconcile navigation destinations with actual sections.
 
 Check navigation semantics as well as descendant link targets. In an EPUB 3 TOC,
 each `li` needs a direct `a` (or a direct `span` for an unlinked branch), followed
@@ -166,23 +124,12 @@ verified surviving navigation/spine data and document that reconstruction.
 
 ### Structural and textual assertions
 
-Add regression assertions for every confirmed error.
-
-Require each configured reviewed correction to match its intended occurrence
-and apply the expected number of times. Fail a build for an unused or overbroad
-correction, including one excluded by an incorrect page or region guard. If
-structural joining or a shared normalizer already resolves it, document that
-stage and test the resulting text instead of keeping a dormant replacement.
-Check both the corrected context and the absence of the defective context in
-the packaged EPUB and reader export; a correction recorded in a recipe is not
-proof that it ran. Examples:
-
-```python
-assert "predictable or mechanical" in text
-assert "predictable or</p>\n<p>mechanical" not in text
-assert "<p>7. Progress Without Subtraction</p>" not in text
-assert "Apparently everywhere" in text
-```
+For reviewed corrections, assert the **complete expected context**, the absence
+of its defective form, and the expected number of applications. An unused
+correction can indicate a wrong page guard or a fix already applied at another
+stage. Test the responsible stage and the packaged XHTML and reader export.
+For structural repairs, assert the containing item, paragraph or note and its
+neighbors. A word search cannot detect a misplaced but intact fragment.
 
 Also flag narrative paragraphs ending without terminal punctuation, whether the
 following paragraph begins in lowercase or with a capital. A plausible complete

@@ -1,10 +1,5 @@
 # Reading order, paragraphs, headings and notes
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Inspect all source regions](#inspect-all-source-regions)
@@ -22,6 +17,10 @@ can be satisfied by merely generating a report.
 - [Dialogue, inscriptions and secondary headings](#dialogue-inscriptions-and-secondary-headings)
 - [Publication credits and bibliographic entries](#publication-credits-and-bibliographic-entries)
 - [Footnotes and endnotes](#footnotes-and-endnotes)
+  - [Entry boundaries and owned objects](#entry-boundaries-and-owned-objects)
+  - [Note interiors and continuations](#note-interiors-and-continuations)
+  - [Reference occurrences, ranges and labels](#reference-occurrences-ranges-and-labels)
+  - [Readable note destinations](#readable-note-destinations)
 - [Stranded footnote-marker punctuation](#stranded-footnote-marker-punctuation)
 - [Superscript numeric endnotes misread as symbols](#superscript-numeric-endnotes-misread-as-symbols)
 - [Note markers inside headings](#note-markers-inside-headings)
@@ -32,15 +31,11 @@ can be satisfied by merely generating a report.
 
 ## Inspect all source regions
 
-Before building anything:
-
-- Run `pdfinfo` to determine page count, metadata, and whether the PDF contains text.
-- Extract representative pages with `pdftotext -layout`.
-- Render suspicious pages to images when text order, notes, headings, or bleed-through are ambiguous.
-- Identify front matter, chapter openings, part dividers, notes, bibliography, and index.
-- Record physical PDF page numbers separately from printed page numbers.
-
-Do not infer every boundary from a table of contents. Locate the actual heading on the actual PDF page.
+Start with a representative region, then inventory physical PDF pages, printed
+folios, front matter, section openings, notes, bibliography and index.
+`pdfinfo`, a sample `pdftotext -layout` extraction and selected page renders
+provide different evidence. Locate each opening in the body as well as the
+contents and review any suspicious gap or exclusion.
 
 ## Section map and shared-page boundaries
 
@@ -143,6 +138,8 @@ verified word-level paragraph boundary instead of requiring a separate OCR row.
 
 ## Paragraph continuity
 
+### Paragraph geometry
+
 For scans, use physical baselines and the local line leading as additional
 paragraph evidence. Ascenders, descenders, superscripts and page skew make OCR
 rectangle gaps unreliable: a visibly separated, unindented paragraph may have
@@ -205,6 +202,8 @@ with no following full stop. Treat that as a possible complete boundary, not
 automatic evidence of a column/page continuation. Check source paragraph spacing
 and the next opening before joining; retain a negative regression beside genuine
 continuations that cross the same column or page boundary.
+
+### Joins across physical lines and pages
 
 PDF line endings are not paragraph endings. Within a paragraph, join wrapped lines with spaces. Across a page boundary, continue the paragraph when the preceding text does not end with terminal punctuation or when the next block clearly begins with a lowercase continuation.
 
@@ -584,6 +583,8 @@ checks can pass even when those characters occur in the wrong order.
 
 ## Footnotes and endnotes
 
+### Entry boundaries and owned objects
+
 Recognize numbered bibliography entries using the expected sequence and marker
 position as well as a leading number and full stop. A wrapped publication year
 such as `1972.` can begin a new physical line without beginning a new reference.
@@ -622,6 +623,8 @@ For tables, verify all fields and retain distinctions between a blank cell, an
 explicit dash, and a numerical zero. Test the forward and return links from the
 note's actual location, including editions whose printed numbering restarts.
 
+### Symbolic calls and marginal notes
+
 Chapter-opening pages can carry a symbolic note attached to the title, byline,
 contributor biography or ordinary prose. Inventory asterisks and other symbols
 separately from each chapter’s numeric sequence. Do not disable note-region
@@ -645,6 +648,8 @@ on the page, then link it as a superscript. Check standalone numbers, repeated
 digits and numbers stranded after sentence punctuation across the body.
 Preserve genuine list values, measurements, bibliographic numbers and score
 fingerings in their proper streams.
+
+### Note interiors and continuations
 
 Allow long, multi-paragraph notes to flow across reader pages. Keep the label
 with the opening paragraph rather than applying `break-inside: avoid` to the
@@ -705,6 +710,8 @@ continuation. Character coverage alone cannot detect these breaks: assert that
 representative multi-line opening paragraphs remain whole, that genuine second
 paragraphs remain separate, and that reader export and visual preview agree.
 
+### Reference occurrences, ranges and labels
+
 A source may cite the same note more than once. Preserve those repeated
 references rather than treating them as duplicate extraction or requiring a
 strictly increasing reference sequence. Give every occurrence a unique anchor,
@@ -726,6 +733,8 @@ An integer-only parser can silently fold the inserted entry into its predecessor
 while still reporting every expected numeric label. Reconcile the ordered full
 label sequence, including suffixes, separately from the numeric range. Keep
 independently numbered foreword and main bibliographies in distinct link domains.
+
+### Readable note destinations
 
 Reader support for semantic popup footnotes is inconsistent. If notes must always be visible, render them as ordinary block content, for example:
 

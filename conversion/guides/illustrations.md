@@ -1,14 +1,12 @@
 # Illustrations, tables, columns, sidebars and panels
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Decorative ornaments and drop caps](#decorative-ornaments-and-drop-caps)
 - [Mixed text, tables, graphs, and diagrams](#mixed-text-tables-graphs-and-diagrams)
+  - [Scores, diagrams and positional labels](#scores-diagrams-and-positional-labels)
+  - [Table representation and narrow-reader rendering](#table-representation-and-narrow-reader-rendering)
+  - [Object and caption boundaries](#object-and-caption-boundaries)
 - [Floating instructional panels and nested exercise lists](#floating-instructional-panels-and-nested-exercise-lists)
 - [Sidebar notes are independent text streams](#sidebar-notes-are-independent-text-streams)
 - [Illustrated exercise lists and numbered subsection titles](#illustrated-exercise-lists-and-numbered-subsection-titles)
@@ -21,6 +19,7 @@ can be satisfied by merely generating a report.
 - [Shaded panels, intrusive rules, and interrupted lists](#shaded-panels-intrusive-rules-and-interrupted-lists)
 - [Caption ownership beside prose](#caption-ownership-beside-prose)
 - [Panel and caption ownership](#panel-and-caption-ownership)
+  - [Cropped pages backed by shared spread images](#cropped-pages-backed-by-shared-spread-images)
 
 ## Decorative ornaments and drop caps
 
@@ -46,11 +45,15 @@ remains in the package or reader output.
 
 ## Mixed text, tables, graphs, and diagrams
 
+### Source inventory and placement
+
 Inventory every numbered figure and table, every embedded image, and every
 continued panel before assembly. Image extraction alone misses tables drawn
 with text and ruling lines, vector diagrams, and labels placed over images.
 Record each object's source page, bounding rectangle, caption, and reading-order
 position. Account for rotated landscape pages and multipage continuations.
+
+### Scores, diagrams and positional labels
 
 For music instruction, inventory score excerpts and exercise patterns separately
 from ordinary diagrams. Preserve complete notation at source resolution,
@@ -84,6 +87,8 @@ a baseline with notation, remove only the credit's verified region from the
 image and keep the credit as selectable text. When proposed crops overlap,
 verify the complete system count and reading order before separating or
 combining them. Check the packaged images after rebuilding.
+
+### Masks, panels and source transforms
 
 Check the displayed polarity of extracted stencil/image-mask artwork against
 the rendered PDF. A correctly decoded one-bit payload can still show white
@@ -131,6 +136,8 @@ Recover the visible panel with its overlaid labels, compare all crop edges, and
 account separately for hidden/off-page text. Do not discard a whole font merely
 because production slugs use it: the same face can carry real diagram labels.
 
+### Table representation and narrow-reader rendering
+
 Use semantic HTML tables where row/column associations and merged headers can
 be reconstructed and checked against the source. For complex statistical tables
 or diagrams, a verified high-resolution crop is preferable to guessing cells or
@@ -155,6 +162,8 @@ their calls in every repeated convenience label. Keep a multiline row heading
 intact and each outcome label with its first value, using both modern and legacy
 break controls. Do not keep an entire long record unbreakable merely to avoid
 an orphaned label. Inspect the actual paginated result after applying these rules.
+
+### Inline objects and page breaks
 
 For a small illustration embedded in a sentence, verify the horizontal gap and
 the surrounding words as well as vertical overlap. Its rectangle can touch the
@@ -188,6 +197,8 @@ caption and credit on the same page; a total image count cannot detect a credit
 or the beginning of a caption stranded on an adjacent page.
 Check the complete exported object, including nested list introductions and
 cell boundaries, rather than relying solely on its visual appearance.
+
+### Object and caption boundaries
 
 Exclude each captured object's text from the prose stream, but do not discard
 ordinary text above or below it. A floating table or figure may interrupt a
@@ -670,75 +681,31 @@ wording, and confirm that no caption prose is duplicated inside the image.
 
 ## Excess margins around extracted illustrations
 
-Before trimming margins, flag ink touching a crop edge. Native text rectangles
-can underestimate transformed lettering, so a crop can lose letters despite
-containing every reported text box. Review a padded source view, extend only the
-affected edge, and recheck ownership of any newly included prose. Do not trim a
-clipped letter into an apparently tidy edge. Reject empty crops created from
-hidden/clipped PDF text or a proposed region containing only white paper.
+Start with a padded source view and establish what the crop owns. Retain artwork,
+internal labels and scales, and intentional panel borders. Keep exterior
+captions, titles, folios and neighboring prose in their own streams. Check ink
+touching any edge before trimming; positioned text boxes can underestimate
+transformed lettering, and hidden text can lead to empty crops.
 
-After splitting neighboring illustrations, audit the outer margins of every
-final crop, including the assembled result of a stitched image. Trim verified
-blank page gutters to the artwork bounds, leaving only a minimal protective
-edge where needed. Ignore isolated JPEG speckles when detecting bounds, but
-visually check faint lines, pale backgrounds, captions internal to the artwork,
-and small scale labels before trimming. Preserve intentional space inside a
-multi-panel figure and alignment at a stitched seam. Use the same reviewed
-native-resolution crop in the EPUB and any image archive, and retain the crop
-coordinates in the reproducible build evidence.
+Check all four edges at native resolution and in a reduced contact sheet.
+A pale, grey, tinted or dark strip can survive a fixed whiteness threshold.
+Compare the edge's uniformity and its transition into the artwork. Ignore
+isolated compression speckles, preserve faint artwork, and remove verified
+page gutters and interpolation fringes. Recheck split panels and stitched
+spreads, preserving their intended internal spacing and aligned seams.
 
-Inspect crop edges at native resolution as well as in reduced contact sheets.
-A one-pixel pale scan border can remain visible when enlarged even though a
-thumbnail looks tightly cropped. Audit the complete outer rows and columns for
-near-uniform pale strips followed by a sharp transition into rectangular art;
-remove verified strips rather than retaining an arbitrary protective white
-border. Do not mistake pale photographic content or deliberate print borders
-for page whitespace. Check the packaged image bytes, since a correct working
-crop does not establish that the final EPUB contains it.
-
-A fixed near-white threshold is insufficient for scan borders: interpolation
-and JPEG compression can turn an edge into a uniform grey or tinted strip.
-Compare the first few outer rows/columns with the neighboring image content,
-using both brightness and variation along the edge. A nearly uniform pale strip
-followed by a sudden darker or more textured row is a review candidate even
-when it is below the white threshold. Remove the verified interpolation fringe
-as well as the blank strip. Review all edges of all figures when this occurs;
-for stitched artwork, adjust the outside edge or both aligned vertical bounds
-without deleting genuine artwork at the interior seam.
-
-Establish crop ownership independently from source-page geometry. The crop must
-own all artwork, including internal scales, labels and intentional panel
-borders, while excluding exterior captions, titles, body prose, folios and
-neighboring objects retained as text. Use the rendered source or matching
-reference to resolve ambiguous boundaries, then verify every edge—top, bottom,
-left and right—at usable size, including for vector artwork that must be
-rendered before cropping. Record the final ownership decision and inspect the
-crop in the packaged reader output, not only the working image.
+Record reproducible crop bounds and check the packaged pixels and placement.
+If an image archive is requested, use the same reviewed native-resolution crops.
 
 ## Typography and line recovery across layout changes
 
-Calibrate scan-based bold detection against ordinary prose at the same printed
-size. A larger roman body face can retain more ink than smaller bold captions;
-a fixed stroke threshold across an entire book can make whole pages falsely
-bold. Check both typography and paragraph leading when front matter uses a
-larger, full-width layout than the main columns. Set paragraph boundaries from
-that layout's indentation and line spacing, rather than reusing narrow-column
-thresholds. Centered acknowledgments should preserve individual names while
-joining wrapped introductory and closing prose into complete paragraphs.
-
-Coalesce fragments of one physical line by baseline and horizontal position
-before ordering lines vertically. Tiny baseline differences between words and
-ellipsis dots must not reorder a sentence. Column boundaries should prevent
-cross-column merging only on pages that actually use those columns; full-width
-display text and introductory matter need their own reading-order regions.
-
-Use each page's verified gutter when assigning font fragments to columns.
-Facing pages can shift both text columns: a cutoff copied from the opposite
-page may send the final bold or italic word of a left-column line into the
-right column. Reunite fragments within the correct column before interpreting
-indents or paragraphs. Review fragments near both gutter edges, and validate
-complete sentences on both sides; complete character coverage alone cannot
-detect this reading-order error.
+Use the [scan bold guide](typography.md#recover-bold-from-scans) to calibrate
+each layout and size. Re-estimate line leading, text margins and gutters when
+moving between full-width front matter, columns and facing-page layouts. Join
+same-line fragments within their verified region before sorting vertically;
+inspect both sides of the gutter for words assigned to the wrong column.
+For intentional line breaks, including lists of names between acknowledgments
+paragraphs, follow the [structure guide](structure.md#meaningful-versus-print-only-hard-breaks).
 
 ## Recover complete emphasis blocks, lists, and diagram labels
 
@@ -826,6 +793,8 @@ An apparently intact caption is insufficient if its selection clipped body text.
 
 ## Panel and caption ownership
 
+### Match text to individual panels
+
 For side-by-side panels, attach each caption to its panel before joining line
 wraps. A common baseline can cross several different captions. Check reading
 order by panel and verify that each caption continues at its own horizontal
@@ -859,6 +828,8 @@ the example, omit any redundant link left over from its printed folio.
 Test tall, narrow diagrams at a small reader page size. Cap their display width
 when enlarging them to the full text width would separate the complete graphic
 from its caption. Keep the image itself at the recovered resolution.
+
+### Separate artwork from surrounding text
 
 Inventory panel rows from the scan independently of the proposed assets. For
 individually captioned photos, compare the number, positions, and letters of

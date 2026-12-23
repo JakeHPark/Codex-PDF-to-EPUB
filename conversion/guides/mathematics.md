@@ -1,14 +1,14 @@
 # Mathematical source recovery and rendering
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Mathematical expressions and equation images](#mathematical-expressions-and-equation-images)
   - [Keep prose out of mathematical assets](#keep-prose-out-of-mathematical-assets)
+  - [Recover complete native expressions](#recover-complete-native-expressions)
+  - [Structured mathematics and annotations](#structured-mathematics-and-annotations)
+  - [Source recovery and conservative native mathematics](#source-recovery-and-conservative-native-mathematics)
+- [Failure inventory](#inventory-of-mathematical-rendering-failures-found-in-this-project)
+- [Release checks](#release-checks-for-mathematical-content)
 
 ## Mathematical expressions and equation images
 
@@ -58,14 +58,10 @@ be represented faithfully with the available semantic rendering. Preserve
 necessary fractions and stacked coefficients; this preference does not permit
 discarding an uncertain script or flattening a genuinely two-dimensional object.
 
-Do not turn a word into a formula image because its OCR confidence is low,
-its spelling is absent from a dictionary, or two OCR engines disagree. Collate
-those readings against the source and retain reviewed prose as text. An image
-fallback must resolve a verified mathematical construction, not conceal an
-unresolved transcription. When removing an overbroad image fallback, review
-the newly exposed OCR too: an image may have hidden a misread variable, such
-as `7` for italic `T` or `n`, or a missing script numerator. Restore the correct
-semantic glyph or complete expression from the source before release.
+Low OCR confidence and dictionary or OCR disagreement are candidate signals.
+Resolve the prose reading against the source. When removing an overbroad image
+fallback, audit newly exposed text for misread variables and missing scripts.
+
 Italics, descenders and a low bounding-box edge alone
 are insufficient: ordinary italic words such as “of”, “by” and “for” can resemble
 subscripted notation. Apply this restraint to roman text and names too.

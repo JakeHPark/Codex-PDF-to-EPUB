@@ -1,10 +1,5 @@
 # Source selection and edition recovery
 
-Detailed operating rules supporting [AGENTS.md](../../AGENTS.md). Read the
-sections selected by its source and feature routing tables before implementing
-that part of a conversion. These are instructions, not a list of checks that
-can be satisfied by merely generating a report.
-
 ## Contents
 
 - [Prefer a complete structured web edition when available](#prefer-a-complete-structured-web-edition-when-available)
@@ -84,32 +79,17 @@ then verify every recovered image and caption against both source reading orders
 For a multi-panel sequence, preserve its sequence and grouping while keeping
 individual panels legible and preventing captions from becoming stranded.
 
-Recover meaningful source CSS classes as well as inline tags. A scholarly
-repository may mark whole quotations as italic using a class, and encode a
-numbered list as an unstyled `ul` with literal label spans. Reconstruct those
-roles explicitly so dropping website CSS does not lose emphasis or introduce
-bullets beside the printed numbers. Compare reference typography with the
-published PDF when the repository's citation markup has lost title emphasis
-or reordered bibliographic fields.
+Recover semantic roles from visible source presentation as well as tags. Inspect
+computed CSS and descendants before discarding styling or converting a wrapper
+to a paragraph. A CSS `font` shorthand can reset italic, a class can supply
+meaningful emphasis, and a styled `div` can own a complete list. See
+[semantic XHTML and inherited styles](structure.md#semantic-xhtml-and-inherited-styles)
+and the [list guide](lists.md#identify-lists-before-paragraphs). Compare citation
+layout and emphasis with the published PDF when the web markup is deficient.
 
-Inspect a prose-styled wrapper’s descendants before mapping it to a paragraph.
-A `div` with a paragraph-like class can contain a complete ordered list or
-other block structure. Preserve that structure in a section or neutral wrapper;
-do not create invalid `p` containers around lists or tables. Reconcile the
-contained items independently and inspect their numbering in the reader, since
-plain text extraction can hide an invalid wrapper’s effect on list markers.
-
-Check CSS overrides before equating tag names with visible emphasis. A `font`
-shorthand declaration can reset an `em` element to roman while changing only
-its face or size; another class can make an ordinary span italic. Recover the
-verified presentation and semantic role together, normalize site-specific font
-choices, and retain the style evidence. Do not introduce italics solely because
-an imported tag is named `em`, or discard real italics when removing site CSS.
-
-Validation for HTML-derived EPUBs must prove that every expected chapter was
-included, every local image reference resolves and appears in the manifest,
-no remote image URL remains, and every content image renders inline with its
-caption in a representative reader export or preview.
+For release, reconcile expected chapters with the spine and local image/
+caption pairs with the source. Confirm that every asset reference resolves and
+that representative pairs render correctly in the reader.
 
 ## Use a secondary transcription as a reference
 

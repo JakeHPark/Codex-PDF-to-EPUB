@@ -1,9 +1,14 @@
 # Shared helper catalog
 
-These helpers support [the conversion workflow](../README.md); they do not form
-an automatic whole-book pipeline. [AGENTS.md](../../AGENTS.md) defines the
-required release gates. Import and call the applicable helpers explicitly in
-each book recipe, and validate the packaged result with book-specific evidence.
+This catalog describes helper APIs and their limits. Use the
+[conversion workflow](../README.md) to choose where a helper belongs in a recipe.
+
+| Task | Interfaces |
+| --- | --- |
+| Assemble a package or run a release | [EPUB assembly](#epub-assembly), [release runner](#release-runner) |
+| Recover positioned text or normalize OCR | [Extraction and geometry](#extraction-geometry-and-reading-order), [OCR and spacing](#ocr-text-and-spacing) |
+| Recover emphasis and repair notes | [Formatting evidence](#formatting-evidence-and-semantic-spans), [reviewed note recovery](#reviewed-note-recovery) |
+| Inspect the packaged result | [Inline and package audits](#inline_auditpy), [quality detectors](#quality-detectors-and-package-policy-checks) |
 
 ## Dependencies and tests
 
@@ -401,9 +406,6 @@ Tests: `test_conversion_quality.py`, `test_period_spacing.py`,
 
 ## Extending a helper
 
-Shared detectors may be broad; shared corrections must be narrow, explainable
-and tested against legitimate lookalikes. Keep book-specific thresholds, word
-choices and reviewed exceptions outside this directory. Update this catalog
-when an API/default changes, and add the reusable decision rule to the relevant
-[guide](../README.md#documentation-map), rather than appending another unrelated
-section to AGENTS.md.
+Follow the [maintenance policy](../../AGENTS.md#correction-and-documentation-maintenance).
+Document changed signatures, defaults, limits and test commands here. Put
+source-review decisions and reusable procedures in the corresponding guide.

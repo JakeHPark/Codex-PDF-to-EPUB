@@ -1,68 +1,52 @@
 # PDF-to-EPUB operating manual
 
-Produce a readable, source-faithful ebook with correct reading order, structure,
-notes, typography and illustrations. An EPUB that merely opens is incomplete.
-Treat extraction as source recovery. Keep every correction reproducible.
+Produce a readable, source-faithful EPUB with verified structure, typography,
+notes and illustrations. Keep every correction reproducible.
 
 ## Start here
 
-1. Read this file and the [prototype workflow](conversion/README.md#prototype-early).
-   On Linux, check `/etc/os-release` for NixOS. If the current environment lacks
-   a conversion tool or Python module, try the [Nix tool workflow](conversion/README.md#tool-access-on-nixos)
-   before treating it as a blocker.
-2. Identify the likely source and choose one representative page or section.
-   Once you can name a useful, reversible extraction or build step, write
-   the first artifact and run that step. Record any provisional source choice
-   in `STATUS.md` and resolve it before release.
-3. Read the relevant guide section when you reach the feature it governs.
-   Reopen a guide for a specific question raised by the source or a test run.
-   Keep the next action in `STATUS.md` so rereading does not restart planning.
-4. Use the [release gates](#release-gates) on every conversion or rebuild.
-   Read [validation details](conversion/guides/validation.md) before release.
-
-The guides are part of this manual. Their separation reduces unrelated reading;
-it does not make applicable instructions optional. Existing book recipes vary:
-verify which checks they actually run rather than assuming a previous builder
-already enforces the current manual. The [release runner](conversion/common/README.md#release-runner)
-enforces execution and evidence freshness; book-specific checks and actual
-source/visual review still establish correctness.
+1. If resuming, read [the checkpoint](conversion/README.md#checkpoint-and-resume)
+   first. Otherwise record a likely source in `tmp/pdfs/<book>/STATUS.md` and
+   [run a small prototype](conversion/README.md#prototype-early). Save useful
+   partial output immediately.
+2. On Linux, check `/etc/os-release`. If a tool or Python import fails on NixOS,
+   try [the Nix tool workflow](conversion/README.md#tool-access-on-nixos).
+3. Use the tables below to find the guide sections needed for the next step.
+   Reopen a guide when the source or a run raises a specific question.
+4. Before delivery, follow the [release gates](#release-gates) and
+   [validation guide](conversion/guides/validation.md). Check which gates an
+   existing recipe actually runs.
 
 ## Non-negotiable rules
 
-- Preserve the governing source's prose, edition, translation and hierarchy.
-  A cleaner transcription is evidence, not automatically the authority.
-- Never assume one physical PDF page belongs to one chapter or one text stream.
-- Preserve semantic structure rather than print geometry. Keep physical page
-  numbers separate from printed folios and reflowed reader pagination.
-- Preserve authored prefaces, introductions, forewords, acknowledgments and
-  other substantive front matter. Omit generic advertisements and blank leaves
-  unless needed or requested. Follow the [publication-details rule](conversion/guides/structure.md#preserve-substantive-front-matter)
-  for optional publisher matter. Record omissions individually.
-- Do not silently rewrite prose. Confirm obvious source typos in context, repair
-  them narrowly, record the source location and report editorial corrections.
+- Establish which edition governs each passage. Use other transcriptions,
+  extractor output, OCR confidence and style classifiers as evidence. Preserve
+  wording, translation, hierarchy and substantive content. Follow the
+  [front-matter policy](conversion/guides/structure.md#preserve-substantive-front-matter)
+  and record deliberate omissions.
+- Assign each source fragment a verified role before joining or styling it.
+  Account for it as reflowable text, part of an asset, or a reviewed exclusion.
+  A physical page can contain several sections or independent streams. Keep
+  source coordinates, physical PDF pages, printed folios and reader pagination
+  distinct.
+- Correct only source-supported defects. For an unmistakable source typo,
+  record the original, replacement and location, and disclose the correction.
   Preserve ambiguous wording, dialect, names and intentional notation.
-- Generalize detection more aggressively than correction. A suspicious mark
-  triggers review; it does not authorize a global replacement.
-- Put a correction in the builder, never only in the generated EPUB. Keep
-  source evidence, reviewed exceptions and regression assertions with the book.
-- Save conversion state to disk as you go. Start `STATUS.md` in the work
-  directory, save the intermediate text, evidence and decisions as each stage
-  or review batch finishes, and record the next action. After an interruption,
-  read that file first and resume from the last verified checkpoint. Follow
-  [the checkpoint workflow](conversion/README.md#checkpoint-and-resume).
-- Validate the final package and a reader-generated export. Text coverage,
-  structure, emphasis and image correctness need separate evidence.
-- A reported defect triggers a whole-book search for the same failure class.
-  Rebuild and revalidate after repair; do not patch only the example.
+- Generalize detection more aggressively than correction. Fix confirmed defects
+  in the recipe or its data. Search the whole book for the same failure class
+  and check matching examples that should survive. Retain evidence and reviewed
+  exceptions.
+- Save artifacts and decisions in resumable batches. Record the next executable
+  action in `STATUS.md`.
 
 ## Choose the source workflow
 
-Classify by what the PDF actually contains, not its filename or selectable-text
-status. A book can require several routes on different pages.
+Classify the actual source regions. One PDF can contain native text, hidden
+OCR, vector illustrations and scanned plates.
 
 | Source or condition | Required approach | Detailed rules |
 | --- | --- | --- |
-| Complete authoritative HTML edition | Verify edition and every chapter; recover semantic markup and local illustrations; remove website chrome. | [Sources](conversion/guides/sources.md) |
+| Structured HTML or EPUB | Verify edition and section coverage. Preserve semantic markup and local assets. Check embedded styles, navigation and auxiliary documents. Remove website or converter material outside the work. | [Sources](conversion/guides/sources.md) |
 | Existing EPUB or cleaned transcription plus an authority | Inventory both; align passages; retain only source-supported text and typography; rebuild damaged package/navigation as needed. | [Sources](conversion/guides/sources.md) |
 | Reliable digitally typeset PDF | Use positioned characters, fonts, glyphs and baselines; compare retained text and emphasis; inspect tables, scripts and reading order. Do not run OCR spelling cleanup merely for consistency. | [Structure](conversion/guides/structure.md), [Typography](conversion/guides/typography.md) |
 | Scan with an OCR text layer | Compare selectable text with rendered pages and independent OCR. Recover missing regions and typography from the image; retain coordinates. | [OCR](conversion/guides/ocr.md), [Typography](conversion/guides/typography.md) |
@@ -88,61 +72,24 @@ Do not substitute another edition or translation merely because it is easier.
 
 ## Required order of work
 
-Start with a small prototype before the full-book stages below. Write the
-first useful material to disk immediately, even if it is raw, incomplete, or
-contains syntax errors. Run the prototype early and use actual output or
-errors to choose the next small edit. Save each increment as you go. Once a
-draft EPUB exists, use it for detailed proofreading and visual review. Keep
-drafts in the working directory. A prototype or draft is an internal checkpoint.
-Continue through the full build, required whole-book review and final validation
-in the same run. Share the EPUB only after the applicable gates pass, unless
-the user explicitly requests a preview. If blocked, save the checkpoint and
-report the specific blocker and remaining work without handing off the draft.
+1. **Inspect and map.** Verify the edition, source coverage and section openings. Inventory notes, figures, tables, equations and omissions. Separate text and objects into source regions before deciding reading order.
+2. **Recover and reconstruct.** Keep positioned text, glyphs, style evidence and original assets separate from joined prose. Reconstruct complete semantic blocks, lists and notes. For OCR-derived text, run `apply_common_ocr_corrections` after extraction and again after joining.
+3. **Package a full draft early.** Build semantic XHTML, navigation, note links and a locally embedded cover. Use the draft for detailed source comparison. Repair through the recipe, then rebuild.
+4. **Review again.** After the first complete build and repair cycle, perform a fresh [whole-book second pass](conversion/guides/validation.md#mandatory-whole-book-second-pass). Record it separately. A first-pass inventory or a check of only reported defects does not count.
+5. **Validate the final artifact.** Run the applicable gates below after the last rebuild. Finish the full run before delivery. Share drafts only when explicitly requested. If blocked, checkpoint and report the blocker and remaining work.
 
-1. **Inspect and inventory.** Determine page count, edition, text reliability,
-   layouts and typefaces. Inspect representative and suspicious rendered pages.
-   Inventory retained sections, notes, figures, tables, equations and omissions.
-2. **Map ownership and boundaries.** Record physical pages and source regions.
-   Split shared pages at verified headings. Identify body, notes, captions,
-   sidebars and graphics as independent streams before ordering text.
-3. **Recover text and style evidence.** Preserve original coordinates separately
-   from joined text. Use trustworthy embedded fonts first; use independent OCR
-   and calibrated pixel evidence where needed. Store ambiguous decisions.
-4. **Reconstruct complete semantic blocks.** Join physical lines within prose,
-   quotation paragraphs and list items; preserve real verse and dialogue breaks.
-   Recover whole lists and continued panels. Place floats at safe boundaries.
-5. **Apply reviewed corrections and formatting.** For OCR-derived text, call
-   `apply_common_ocr_corrections` after extraction and again after joining.
-   Recover complete emphasis spans after structural transfers; preserve genuine
-   mixed styles. Apply prose typography across inline markup without losing links.
-6. **Assemble and package.** Generate headings once, semantic XHTML, navigation,
-   visible linked notes, local responsive assets and at least a minimal cover image.
-7. **Perform a fresh whole-book second pass before delivery.** This is mandatory;
-   do not wait for the user to request another proofread. After the first complete
-   conversion and its repairs, review the entire packaged reading stream again,
-   including preliminaries, notes and every chapter. Recheck OCR/spelling
-   candidates, paragraph joins, lists, quotations, punctuation, repetitions,
-   notation and emphasis in context. Check roman surroundings as well as styled
-   words, and complete structures rather than repaired examples alone. Resolve
-   findings against the source, repair the recipe and inspect the rebuilt reader
-   result. Record the second pass separately in QA; reusing the first inventory,
-   checking only reported defects or merely opening the EPUB does not count.
-8. **Run every applicable release gate below on the final artifact.** After any
-   change, rerun affected source/style/object checks, rebuild, then rerun package
-   validation and reader export. A stale successful report is not evidence.
-
-For a narrow revision to a verified EPUB, review the affected passages and
-prove that the rest of the package is unchanged before reusing earlier review
-evidence. For a new conversion or a substantive rebuild, complete the full
-whole-book review above. Resolve findings that affect the release, then deliver.
-Further polishing passes are optional unless the user requests them.
+For a narrow revision to a verified EPUB, compare it against the verified
+baseline and use the [narrow-revision workflow](conversion/README.md#release-orchestration).
+For new conversions and substantive rebuilds, complete the full sequence. Further
+polishing passes are optional unless requested.
 
 ## Release gates
 
 Keep a book-specific QA record with the output filename/checksum, checks run,
-results, reviewed exceptions and remaining limitations. Mark a feature genuinely
-absent as not applicable with a reason. Generating a candidate report is not the
-same as resolving its findings. Do not claim a pass for an unperformed check.
+results, reviewed exceptions and remaining limitations. Record genuinely absent
+features with a reason. To omit an entire gate, follow the
+[runner's not-applicable contract](conversion/common/README.md#release-runner).
+Resolve candidate findings and report unperformed checks accurately.
 
 Use the release runner with a book-specific configuration for new conversions
 and substantive rebuilds. Adapt existing validators instead of replacing their
@@ -201,34 +148,20 @@ in builder, validator and delivery link. An explicit user filename overrides thi
 
 ## Correction and documentation maintenance
 
-When push access is available, automatically commit and push completed, validated
-repository changes to the configured remote branch without asking again. Review
-the diff, run applicable checks, and include only task-related files. Respect
-ignored source/output directories; do not force-add them. Use an ordinary push;
-never force-push or overwrite unrelated work. If access or a remote change blocks
-the push, preserve the local work and report the blocker. Follow any explicit
-user instruction to defer committing or pushing.
+When push access is available, promptly commit and push each coherent, checked
+repository change to the configured remote branch. Review the diff and checks,
+stage only related files, respect ignored source/output directories, and use an
+ordinary push. Preserve local work and report a blocked push. Honor explicit
+instructions to defer committing or pushing.
 
-For every reader report, find the defect in the package and source, identify
-its cause, audit that failure class throughout the book, repair the recipe,
-add positive and negative regressions where useful, rebuild, validate and inspect
-the reader result. Apply the same maintenance step to defects found during your
-own review. As soon as a source-verified finding yields a reusable rule, update
-the relevant topical guide in the same work session. Record the guide section
-in the book's status or QA record so the evidence and the shared rule can be
-found again. Safe shared repairs require constrained matching and focused
-tests, including valid lookalikes; ambiguous repairs remain book-specific.
+During reader-reported and self-discovered repair batches, promote reusable causes,
+diagnostics or procedures into the existing topical rule. Link the rule from the
+book's status or QA record. Keep exact corrections and ambiguous decisions with
+the book. Shared automatic repairs need narrow matching and focused tests,
+including valid lookalikes. A validated shared change can ship while book review
+continues.
 
-Commit and push each coherent, checked guide or shared-code update promptly
-when push access is available. A validated documentation fix can ship while
-the book is still being repaired. Book delivery, a future review pass, or
-more examples are unnecessary prerequisites. Keep publication independent
-of book-specific artifacts and follow the push safeguards above.
-
-Keep one authoritative rule per topic. Extend its section rather than appending
-a chronological lesson at the end of this file. Put policy and release gates
-here, source/feature procedures in `conversion/guides/`, orchestration in
-`conversion/README.md`, and actual APIs, defaults, tests and limitations in
-`conversion/common/README.md`. Reconcile obsolete or conflicting rules when
-updating; do not let an old blanket omission or automatic-correction rule
-survive beside its narrower replacement.
+Keep one authoritative home for each kind of instruction. Use this file for policy
+and release gates, `conversion/README.md` for workflow, `conversion/guides/` for
+source and feature procedures, and `conversion/common/README.md` for actual APIs,
+defaults and limitations. Replace obsolete guidance when a rule changes.
