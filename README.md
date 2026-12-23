@@ -112,3 +112,5 @@ It requires `OU_API_KEY` to be set:
 ```bash
 export OU_API_KEY="ou-..."
 ```
+
+Alternatively, you can also use the OpenUncensored desktop app instead of Codex. I've even written a NixOS derivation [here](https://github.com/OpenUncensored/desktop/issues/1).
