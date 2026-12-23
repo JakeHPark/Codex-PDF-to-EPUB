@@ -24,6 +24,22 @@ or actual proofreading.
 | [guides/mathematics.md](guides/mathematics.md) | Native mathematics, source outlines, failure inventory and visual release checks. |
 | [guides/validation.md](guides/validation.md) | Cover, metadata, container, content, reader and visual verification. |
 
+## Tool access on NixOS
+
+Check `/etc/os-release` for `ID=nixos`. Test the command or Python import needed
+for the next step in the current shell, for example `command -v pdftotext` or
+`python3 -c 'import PIL, lxml'`. A GUI or packaged agent may start with a
+different environment from an interactive terminal.
+
+If a tool is missing, use the project's Nix development shell when one is
+available. Run the command through it with `nix develop --command …`. Otherwise,
+use a temporary `nix shell … --command …` for the required packages. For Python
+modules, use one interpreter built with the required packages via
+`python3.withPackages`, and run the import check with that same interpreter.
+Keep the working command with the recipe or its QA record so later stages can
+reuse the environment. See the [recommended tools](../README.md#recommended-tools)
+and the [shared helper dependencies](common/README.md#dependencies-and-tests).
+
 ## Prototype early
 
 Stop the initial reading as soon as you can name the source you will sample,

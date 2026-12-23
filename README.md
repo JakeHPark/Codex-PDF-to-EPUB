@@ -12,6 +12,19 @@ Use Codex to convert PDFs to EPUBs, complete with an instruction set containing 
 - Others will require a lot of manual correction, but can be made to work. [Here](https://media.githubusercontent.com/media/JakeHPark/Codex-PDF-to-EPUB/refs/heads/examples/Make%20Your%20House%20Do%20the%20Housework%20-%20Don%20Aslett%2C%20Laura%20Aslett%20Simons.epub) is the EPUB I crafted from the PDF scan of *[Make Your House do the Housework](https://www.amazon.com.au/Make-Your-House-Do-Housework/dp/0898792274)*, with three columns, slanted pages, text occasionally taking up the same space as diagrams, and various other formatting headaches.
 - I like to use the Sol variant of GPT on the Medium mode as a good balance between cost and efficacy. In *[When More Thinking Hurts](https://aclanthology.org/2026.findings-acl.1199/)*, Shu Zhou et all found that not only does longer thinking in AI models not necessarily produce better results, it can often produce *worse* results through overthinking. Very similar to human cognition in this way.
 
+## Recommended tools
+
+| Install | What it is used for |
+| --- | --- |
+| [Calibre](https://calibre-ebook.com/download) | Open and inspect the EPUB. Its `ebook-convert` command exports the packaged book to text for the final proofreading check. |
+| [Poppler utilities](https://poppler.freedesktop.org/) | Use `pdfinfo` for PDF metadata, `pdftotext` for selectable text, `pdftoppm` for page renders, and `pdfimages` for embedded illustrations. |
+| [Tesseract OCR](https://tesseract-ocr.github.io/) | Recover text from scanned pages. Install language data for the languages you convert. The repo bundles an English model for its scan workflows. |
+| [Python 3](https://www.python.org/downloads/) with Pillow, lxml, NumPy, PyMuPDF and fontTools | Run the conversion helpers, assemble EPUBs, inspect fonts and page layout, and crop or analyse images. See the [helper dependency list](conversion/common/README.md#dependencies-and-tests) for which modules each workflow needs. |
+| [EPUBCheck](https://www.w3.org/publishing/epubcheck/) | Optional standards validation for the finished EPUB, alongside the reader and source checks. |
+
+On NixOS, you can run tools from a development shell or a temporary `nix shell`.
+See [tool access on NixOS](conversion/README.md#tool-access-on-nixos).
+
 ## Examples
 
 For a runnable example with self-contained source material, see [the Studio Notes recipe](conversion/recipes/README.md). It demonstrates two-column OCR, recovery from a highlighted scan, carrying forward formatting from an earlier EPUB, and cropping a musical example.

@@ -7,6 +7,9 @@ Treat extraction as source recovery. Keep every correction reproducible.
 ## Start here
 
 1. Read this file and the [prototype workflow](conversion/README.md#prototype-early).
+   On Linux, check `/etc/os-release` for NixOS. If the current environment lacks
+   a conversion tool or Python module, try the [Nix tool workflow](conversion/README.md#tool-access-on-nixos)
+   before treating it as a blocker.
 2. Identify the likely source and choose one representative page or section.
    Once you can name a useful, reversible extraction or build step, write
    the first artifact and run that step. Record any provisional source choice
