@@ -37,6 +37,16 @@ folios, front matter, section openings, notes, bibliography and index.
 provide different evidence. Locate each opening in the body as well as the
 contents and review any suspicious gap or exclusion.
 
+For a tagged PDF, compare the structure tree with the positioned page text.
+Use marked-content IDs to recover paragraphs, list entries and captions where
+they agree with the source. Some pages have one catch-all tag, and a tagged
+caption or sentence can exclude visible glyphs on the same line, such as its
+number or a measurement. Reconcile tagged and visible glyphs by page, baseline
+and horizontal position. Recover unclaimed text in its verified region and
+keep accessibility descriptions of artwork out of the visible prose stream.
+When a paragraph crosses columns, order it from its opening line. Its full
+bounding box can combine the left edge of one column with the top of another.
+
 ## Section map and shared-page boundaries
 
 Store each section as an identifier, title, inclusive PDF-page range, and hierarchy level. For example:
