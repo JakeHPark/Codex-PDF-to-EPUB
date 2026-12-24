@@ -46,6 +46,12 @@ and horizontal position. Recover unclaimed text in its verified region and
 keep accessibility descriptions of artwork out of the visible prose stream.
 When a paragraph crosses columns, order it from its opening line. Its full
 bounding box can combine the left edge of one column with the top of another.
+Check the next block for an explicit list marker before joining across a
+column or page. A lowercase label such as `c.` starts a new item when aligned
+with the other labels. When a tagged table retains bullets or row labels but
+drops their text into the page's unclaimed regions, reconstruct the whole
+table or list within its visible bounds. Remove the duplicate fragments and
+preserve the caption anchor used by in-text references.
 
 ## Section map and shared-page boundaries
 
