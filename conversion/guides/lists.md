@@ -227,3 +227,11 @@ as a new paragraph; checking paragraph endings alone cannot detect this merge.
 ## List typography and release checks
 
 Review numbers, labels and explanatory prose independently using [parallel list label formatting](typography.md#parallel-list-label-formatting). Verify complete source membership, original values, nesting, continuations and figure ownership in both packaged XHTML and reader export; a generated consecutive sequence or text count alone cannot prove a list correct.
+
+During a whole-book list audit, match each printed marker and the opening
+words of its item against the packaged list items. Search the remaining source
+matches in ordinary paragraphs, captions and tables. An opening present only
+in a paragraph can expose a fallback fragment or an entire one-column table
+flattened into prose. Check its hanging continuations and nested entries.
+Preserve inline emphasis and cross-reference anchors when moving those blocks,
+and compare the revised text against the previous EPUB as well as the source.
