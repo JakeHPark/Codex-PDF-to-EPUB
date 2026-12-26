@@ -161,6 +161,12 @@ and word-only text comparisons cannot detect this missing separator.
 
 ## Semantic bullets and clean item text
 
+A born-digital PDF with a legacy symbol font can extract a visible bullet
+as an ordinary letter or punctuation mark. Check the rendered marker, its
+font and its hanging indent before assigning the list level. Map the glyph
+only in the confirmed marker position. The same font can encode quotation
+marks or other symbols in running text.
+
 A printed bullet can OCR as a letter, a pair of letters such as `Ii`, or a
 symbol such as `®`. Flag short prefixes at paragraph and list-item starts,
 and scan plain paragraphs beside lists even when no prefix survives. Compare
