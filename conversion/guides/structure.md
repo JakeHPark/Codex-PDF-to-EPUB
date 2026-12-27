@@ -192,6 +192,14 @@ style must not move it into the following prose. Review every
 prose/quotation role change inside an unfinished sentence and compare all pages
 whose margin estimate changes materially under a full-width-line cross-check.
 
+An inset can coincide with the first-line indent for ordinary prose, especially
+on pages with different fonts or text measures. Compare the local body
+continuation margin, size and line spacing before applying paragraph-start rules.
+Flag runs of consecutive one-line paragraphs in packaged prose and runs broken
+at the same horizontal position on every line. Check neighboring inset lists,
+running heads and detached note markers as possible lookalikes. Verify the
+repaired quotation as a complete block in reader output.
+
 A drop capital can indent several continuation lines. Review every such opening
 against the page before accepting an indent as a paragraph boundary; restoring
 the missing capital alone does not fix the structure. Keep one reviewed mapping
