@@ -496,6 +496,10 @@ section for one correctly placed heading and no leaked title in body paragraphs.
 Join wrapped heading lines when matching fonts, consecutive baselines, and
 heading structure show that they form one title. Use the joined title in both
 body and navigation; do not join a following numbered heading or Notes label.
+An inline mathematical operator or a fallback glyph can use a different font
+from the rest of a heading. Compare alignment, spacing and peer headings
+before excluding a mixed-font line from the heading inventory. Retain the
+operator in selectable text and verify it in the navigation label.
 
 Build navigation labels from verified heading wording and hierarchy. Preserve
 source mixed case. When converting an all-capitals display heading to mixed
