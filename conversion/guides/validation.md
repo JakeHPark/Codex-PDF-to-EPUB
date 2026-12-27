@@ -87,6 +87,27 @@ needed for cover compatibility.
 
 Verify the ZIP and package structure using the container checks below.
 
+## Fixed-layout facsimiles with selectable text
+
+Use this route when preserving the designed relationship between text and
+graphics governs the requested edition. Keep the visual page and the native
+text layer associated by physical source page. Where a continuous diagram
+crosses a spread, validate the combined view and keep links into each half
+resolvable. Declare the fixed-layout rendition and include a matching viewport
+in every reading document. Preserve page art proportions, check label
+legibility at reading size, and verify the real cover and page navigation in
+the packaged archive.
+
+Reconcile every visual page and selectable text layer against the source.
+Check rendering independently of text export, since a converter can index
+text and still render fixed pages incorrectly. A paragraph-based audit will
+miss positioned text spans, so also verify the complete positioned reading
+stream and all printed-page, landmark and internal link targets. If a whole
+reader export stalls on a large illustrated package, export bounded batches
+of unchanged packaged reading documents and their assets, then verify the
+concatenated text in spine order. Record the method and disclose the fixed
+layout and any source gaps at delivery.
+
 ## Container, structural and reader checks
 
 ### Container validation

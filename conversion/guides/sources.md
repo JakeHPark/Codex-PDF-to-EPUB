@@ -10,6 +10,7 @@
 - [Loose text and notes in malformed HTML](#loose-text-and-notes-in-malformed-html)
 - [Publisher EPUB tables in auxiliary documents](#publisher-epub-tables-in-auxiliary-documents)
 - [Outlined text in PDFs](#outlined-text-in-pdfs)
+- [Mismatched PDF metadata and bookmarks](#mismatched-pdf-metadata-and-bookmarks)
 - [Academic papers and positioned objects](#academic-papers-and-positioned-objects)
 - [Website pull quotes and publisher corrections](#website-pull-quotes-and-publisher-corrections)
 
@@ -359,6 +360,18 @@ reference digit can make a valid quotation resemble an apostrophe inside a
 word. Ignore the citation's digit for quotation classification, or insert an
 audit-only separator around it; preserve the actual superscript and link in
 the EPUB. Do not delete or rewrite the quotation to silence this false flag.
+
+## Mismatched PDF metadata and bookmarks
+
+Confirm the title, author, edition and date from the visible cover or title
+page and imprint. A modified PDF can carry another work's metadata and outline
+branches. Even valid descendant bookmarks can sit under a chapter bookmark
+that points to the cover after a divider was removed. Compare the outline with
+the actual page openings. Reassign chapter targets from verified content,
+discard foreign branches and inspect suppressed or default destinations.
+Numbered gaps may indicate absent leaves, unnumbered openings or facing
+plates. Map physical pages and printed folios separately before reporting
+missing material.
 
 ## Outlined text in PDFs
 
