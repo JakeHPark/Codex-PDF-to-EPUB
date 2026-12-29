@@ -418,6 +418,13 @@ the complete identifier as independent evidence; do not apply prose hyphen
 removal or generic spacing substitutions to identifiers. Verify each reference's
 text, numbering, italic titles and links separately from the main prose.
 
+Citation export fields or scholar-lookup link parameters in the same publisher
+record can recover author boundaries and volume, issue, and page fields when
+the rendered bibliography fuses them. Check those fields against the visible
+reference and preserve its author truncation and edition-specific details.
+For numbered citation ranges, check both printed endpoints against the actual
+targets. Some sites assign the first target to the last numeral as well.
+
 Check citation identity as well as fragment resolution. A publisher's author–year
 link can resolve to a real bibliography entry for a different author, year or
 coauthor group. Reconcile each occurrence with its visible citation and surrounding
